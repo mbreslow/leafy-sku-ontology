@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { createApp } from "../src/app.js";
 import { closeDb, connectDb } from "../src/db/client.js";
-import { validateOntologyIntegrity } from "../src/db/schema.js";
+import { validateOntologyIntegrity, waitForSearchIndexes } from "../src/db/schema.js";
 import { MERCHANTS } from "../src/seed/merchantsData.js";
 import { EXPECTED_MANIFEST } from "../src/seed/manifest.js";
 import { runSeed } from "../src/seed/seedRunner.js";
@@ -25,10 +25,31 @@ async function api(path, options = {}) {
   return { status: res.status, body };
 }
 
+// Atlas Search and Vector Search lag document writes. After a reseed, wait until the
+// indexes reflect the freshly inserted SKUs so search assertions are deterministic.
+async function waitForSearchSync() {
+  const expectedHeineken = SEED_SKUS.filter((s) => s.attributes.brand === "Heineken").length;
+  const deadline = Date.now() + 120000;
+  for (;;) {
+    const keyword = await querySkus(db, { taxonomyVersion: TAXONOMY_VERSION, search: "heinekin", limit: 50 });
+    const semantic = await querySkus(db, {
+      taxonomyVersion: TAXONOMY_VERSION,
+      search: "cold beer",
+      searchMode: "semantic",
+      brand: "Heineken",
+    });
+    if (keyword.totalCount === expectedHeineken && semantic.totalCount === expectedHeineken) return;
+    if (Date.now() > deadline) throw new Error("Timed out waiting for merchant_skus search indexes to sync");
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+}
+
 before(async () => {
   const conn = await connectDb({ allowMemoryFallback: true });
   db = conn.db;
   await runSeed(db, { reset: true });
+  await waitForSearchIndexes(db);
+  await waitForSearchSync();
   const app = createApp();
   await new Promise((resolve) => {
     server = app.listen(0, "127.0.0.1", () => {
@@ -456,7 +477,7 @@ describe("Tagging & Missing-Concept Workflow Tests", () => {
       method: "POST",
       body: JSON.stringify({ skuId, mode: "replay" }),
     });
-    assert.equal(suggestRes.status, 201);
+    assert.equal(suggestRes.status, 201, JSON.stringify(suggestRes.body));
     assert.equal(suggestRes.body.review.mode, "replay");
     assert.equal(suggestRes.body.review.suggestions[0].conceptId, "mac-and-cheese");
 
@@ -529,6 +550,105 @@ describe("Tagging & Missing-Concept Workflow Tests", () => {
     assert.deepEqual(hsSuggest.body.review.suggestions, []);
     assert.equal(hsSuggest.body.review.uncertainty, "high");
     assert.ok(hsSuggest.body.review.abstainedReason);
+  });
+});
+
+// Expected facet buckets computed directly from the seed data (independent of the query path).
+function expectedBuckets(skus, path) {
+  const counts = new Map();
+  for (const sku of skus) {
+    const raw = path.split(".").reduce((node, key) => node?.[key], sku);
+    for (const value of new Set([].concat(raw ?? []))) {
+      counts.set(value, (counts.get(value) || 0) + 1);
+    }
+  }
+  return [...counts].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value));
+}
+
+function sortedBuckets(buckets) {
+  return buckets.map(({ value, count }) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value));
+}
+
+describe("Facets & Atlas Search / Vector Search on merchant_skus", () => {
+  test("browse facet counts match seed data", async () => {
+    const { status, body } = await api("/api/skus?limit=5");
+    assert.equal(status, 200);
+    assert.equal(body.mode, "browse");
+    assert.deepEqual(sortedBuckets(body.facets.brand.buckets), expectedBuckets(SEED_SKUS, "attributes.brand"));
+    assert.deepEqual(sortedBuckets(body.facets.genre.buckets), expectedBuckets(SEED_SKUS, "attributes.genres"));
+    assert.deepEqual(
+      sortedBuckets(body.facets.merchantId.buckets),
+      expectedBuckets(SEED_SKUS, "merchantId"),
+    );
+  });
+
+  test("facet counts are disjunctive: a selected facet does not hide its own sibling values", async () => {
+    const { body } = await api("/api/skus?brand=Heineken&limit=5");
+    // Brand facet still shows every brand, counted over the full catalog.
+    assert.deepEqual(sortedBuckets(body.facets.brand.buckets), expectedBuckets(SEED_SKUS, "attributes.brand"));
+    // Other facets are counted over the Heineken-only result set.
+    const heineken = SEED_SKUS.filter((s) => s.attributes.brand === "Heineken");
+    assert.deepEqual(sortedBuckets(body.facets.packaging.buckets), expectedBuckets(heineken, "attributes.packaging"));
+    assert.equal(body.totalCount, heineken.length);
+  });
+
+  test("keyword search tolerates a typo and matches brand text", async () => {
+    const heinekenIds = SEED_SKUS.filter((s) => s.attributes.brand === "Heineken").map((s) => s._id);
+    const typo = await api("/api/skus?search=heinekin&limit=50");
+    assert.equal(typo.status, 200);
+    assert.equal(typo.body.mode, "keyword");
+    const typoIds = typo.body.items.map((s) => s._id);
+    for (const id of heinekenIds) assert.ok(typoIds.includes(id), `Expected ${id} for typo query`);
+
+    // "Metro Soda" lives only in attributes.brand for the diet cola, so this needs brand indexed.
+    const dietCola = SEED_SKUS.find((s) => s.name === "Zero-Sugar Diet Cola 355 mL Can");
+    const brandQuery = await api("/api/skus?search=metro%20soda%20diet&limit=50");
+    assert.ok(brandQuery.body.items.map((s) => s._id).includes(dietCola._id));
+  });
+
+  test("keyword search pages with stable offsets", async () => {
+    const full = await api("/api/skus?search=heine&limit=50");
+    const fullIds = full.body.items.map((s) => s._id);
+    assert.ok(fullIds.length > 2, "need more than one page of results");
+
+    const paged = [];
+    let cursor = null;
+    do {
+      const page = await api(`/api/skus?search=heine&limit=2${cursor ? `&cursor=${cursor}` : ""}`);
+      paged.push(...page.body.items.map((s) => s._id));
+      cursor = page.body.nextCursor;
+    } while (cursor);
+    assert.deepEqual(paged, fullIds);
+  });
+
+  test("semantic search ranks by meaning and reports semantic mode", async () => {
+    const { status, body } = await api(
+      `/api/skus?search=${encodeURIComponent("crisp cold lager")}&searchMode=semantic&limit=10`,
+    );
+    assert.equal(status, 200);
+    assert.equal(body.mode, "semantic");
+    assert.ok(body.items.length > 0);
+    const topNames = body.items.slice(0, 3).map((s) => `${s.name} ${s.description}`.toLowerCase());
+    assert.ok(topNames.some((text) => text.includes("lager")), `Expected a lager in top results: ${topNames}`);
+    assert.ok(body.facets.packaging, "semantic results still return facet counts");
+  });
+
+  test("semantic search applies structured filters as vector prefilters", async () => {
+    const brandRes = await api(
+      `/api/skus?search=${encodeURIComponent("cold refreshing beer")}&searchMode=semantic&brand=Heineken&limit=50`,
+    );
+    assert.ok(brandRes.body.items.length > 0);
+    for (const item of brandRes.body.items) {
+      assert.equal(item.attributes.brand, "Heineken");
+    }
+
+    const genreRes = await api(
+      `/api/skus?search=${encodeURIComponent("night at the theater")}&searchMode=semantic&genre=drama&limit=50`,
+    );
+    assert.ok(genreRes.body.items.length > 0);
+    for (const item of genreRes.body.items) {
+      assert.ok(item.attributes.genres.includes("drama"), `${item._id} should be a drama`);
+    }
   });
 });
 

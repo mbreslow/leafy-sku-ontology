@@ -207,17 +207,12 @@ export async function ensureCollectionsAndIndexes(db) {
 }
 
 export async function ensureSearchIndexes(db) {
-  const coll = db.collection("taxonomy_nodes");
-  let existingNames = new Set();
-  try {
-    const existing = await coll.listSearchIndexes().toArray();
-    existingNames = new Set(existing.map((idx) => idx.name));
-  } catch {
-    // Non-Atlas deployment (e.g. local MongoMemoryReplSet) — skip Atlas Search index creation
-    return;
-  }
+  await ensureSearchIndexesFor(db, "taxonomy_nodes", taxonomySearchIndexes());
+  await ensureSearchIndexesFor(db, "merchant_skus", merchantSkuSearchIndexes());
+}
 
-  const desired = [
+function taxonomySearchIndexes() {
+  return [
     {
       name: "taxonomy_search",
       type: "search",
@@ -257,12 +252,119 @@ export async function ensureSearchIndexes(db) {
       },
     },
   ];
+}
+
+// Atlas Search (text) and Vector Search (autoEmbed) indexes on merchant_skus.
+// Text fields are mapped explicitly (dynamic: false). Vector filter fields are the
+// structured facets/scopes that $vectorSearch can prefilter on.
+export function merchantSkuSearchIndexes() {
+  return [
+    {
+      name: "sku_search",
+      type: "search",
+      definition: {
+        mappings: {
+          dynamic: false,
+          fields: {
+            name: { type: "string" },
+            description: { type: "string" },
+            sourceSkuId: { type: "string" },
+            attributes: {
+              type: "document",
+              fields: {
+                brand: { type: "string" },
+              },
+            },
+          },
+        },
+      },
+    },
+    {
+      name: "sku_vector_search",
+      type: "vectorSearch",
+      definition: {
+        fields: [
+          {
+            type: "autoEmbed",
+            modality: "text",
+            path: "description",
+            model: "voyage-4",
+          },
+          { type: "filter", path: "taxonomyVersion" },
+          { type: "filter", path: "merchantId" },
+          { type: "filter", path: "sourceSkuId" },
+          { type: "filter", path: "canonicalProductId" },
+          { type: "filter", path: "conceptIds" },
+          { type: "filter", path: "attributes.brand" },
+          { type: "filter", path: "attributes.packaging" },
+          { type: "filter", path: "attributes.theaterCircuit" },
+          { type: "filter", path: "attributes.genres" },
+          { type: "filter", path: "attributes.preparation" },
+          { type: "filter", path: "attributes.condition" },
+        ],
+      },
+    },
+  ];
+}
+
+async function ensureSearchIndexesFor(db, collName, desired) {
+  const coll = db.collection(collName);
+  let existingNames = new Set();
+  try {
+    const existing = await coll.listSearchIndexes().toArray();
+    existingNames = new Set(existing.map((idx) => idx.name));
+  } catch {
+    // Non-Atlas deployment (e.g. local MongoMemoryReplSet) — skip Atlas Search index creation
+    return;
+  }
 
   for (const idx of desired) {
     if (!existingNames.has(idx.name)) {
       await coll.createSearchIndex(idx);
     }
   }
+}
+
+// Atlas builds search indexes asynchronously (autoEmbed vector indexes take longer).
+// Queries against a non-READY index fail, so callers that query right after creating
+// indexes should wait here first. No-op on non-Atlas deployments.
+export async function waitForSearchIndexes(
+  db,
+  { timeoutMs = 15 * 60 * 1000, pollMs = 5000, onStatus = () => {} } = {},
+) {
+  const targets = [
+    ["taxonomy_nodes", taxonomySearchIndexes()],
+    ["merchant_skus", merchantSkuSearchIndexes()],
+  ];
+  const deadline = Date.now() + timeoutMs;
+
+  for (const [collName, defs] of targets) {
+    const coll = db.collection(collName);
+    try {
+      await coll.listSearchIndexes().toArray();
+    } catch {
+      return { skipped: true, reason: "Atlas Search not available on this deployment" };
+    }
+
+    for (const { name } of defs) {
+      for (;;) {
+        const idx = (await coll.listSearchIndexes(name).toArray())[0];
+        if (!idx) {
+          throw new Error(`Search index '${name}' not found on ${collName}.`);
+        }
+        onStatus({ collection: collName, name, status: idx.status });
+        if (idx.status === "READY") break;
+        if (idx.status === "FAILED") {
+          throw new Error(`Search index '${name}' on ${collName} failed to build.`);
+        }
+        if (Date.now() >= deadline) {
+          throw new Error(`Timed out waiting for '${name}' on ${collName} (status ${idx.status}).`);
+        }
+        await new Promise((resolve) => setTimeout(resolve, pollMs));
+      }
+    }
+  }
+  return { ready: true };
 }
 
 export function validateOntologyIntegrity({

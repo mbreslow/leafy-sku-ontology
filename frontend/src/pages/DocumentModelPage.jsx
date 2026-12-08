@@ -57,6 +57,18 @@ const COLLECTIONS = [
         type: "Compound B-tree",
         purpose: "Default catalog cursor pagination",
       },
+      {
+        name: "sku_search",
+        keys: "name, description, sourceSkuId, attributes.brand (string)",
+        type: "Atlas Search",
+        purpose: "Keyword search with typo tolerance, prefix matching, and relevance scoring",
+      },
+      {
+        name: "sku_vector_search",
+        keys: "description (autoEmbed: voyage-4) · taxonomyVersion, merchantId, conceptIds, attributes.* (filter)",
+        type: "Atlas Vector Search",
+        purpose: "Semantic product search; structured facets are applied as vector prefilters",
+      },
     ],
     sample: {
       _id: "sku:m01:8842",
@@ -314,7 +326,7 @@ export function DocumentModelPage({ meta, treeData }) {
               <span className="dm-stat-lbl">B-tree Indexes</span>
             </div>
             <div className="dm-stat">
-              <span className="dm-stat-val">2</span>
+              <span className="dm-stat-val">4</span>
               <span className="dm-stat-lbl">Atlas Search / Vector</span>
             </div>
             <div className="dm-stat">
@@ -659,7 +671,7 @@ export function DocumentModelPage({ meta, treeData }) {
           <p>
             Every collection enforces <code>$jsonSchema</code> (<code>validationLevel: "strict"</code>) alongside
             partial, multikey, and covered ESR indexes plus Atlas Search &amp; <code>voyage-4</code> AutoEmbed vector
-            indexes on <code>taxonomy_nodes</code>.
+            indexes on <code>taxonomy_nodes</code> and <code>merchant_skus</code>.
           </p>
         </div>
       </section>

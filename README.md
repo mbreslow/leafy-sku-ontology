@@ -20,6 +20,10 @@ Four collections in one database (`taxonomyVersion: "demo-v1"`):
      - `{ taxonomyVersion: 1, canonicalProductId: 1, _id: 1 }` (partial filter on string `canonicalProductId`) — canonical grouping + deterministic `_id` sort without indexing nulls.
      - `{ taxonomyVersion: 1, conceptIds: 1, _id: 1 }` — category expansion `$in` queries.
      - `{ taxonomyVersion: 1, tagStatus: 1, _id: 1 }` & `{ taxonomyVersion: 1, _id: 1 }` — Tag Review queue & default pagination.
+     - Atlas Search `sku_search` (name, description, sourceSkuId, attributes.brand) — keyword search with typo tolerance and prefix matching.
+     - Atlas Vector Search `sku_vector_search` (autoEmbed on description, `voyage-4`; facet fields as prefilters) — semantic search.
+     - Facet counts use one `$facet` aggregation with per-facet exclusion, so selected facets don't hide their sibling values.
+     - Atlas-only: the local MongoMemoryReplSet fallback skips search indexes. `npm run indexes` waits until they are `READY`; changes to an existing index definition must be applied with `updateSearchIndex`, since index creation is skipped when the name already exists.
 2. **`taxonomy_nodes`** (55 concepts, max depth 6 edges, bounded `<= 100`)
    - Breadcrumbs and depth are computed dynamically from `taxonomy_edges`.
 3. **`taxonomy_edges`** (54 edges: `parent-child` and symmetric `related-to` stored once with `sourceID < targetID`)

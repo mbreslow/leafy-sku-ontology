@@ -1,8 +1,52 @@
-import React, { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, GitBranch, Layers, RotateCcw, Search } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, Code2, GitBranch, Layers, RotateCcw, Search } from "lucide-react";
 import { api } from "../api/client.js";
 import { QueryInspector } from "../components/QueryInspector.jsx";
 import { SkuImage } from "../components/SkuImage.jsx";
+
+function InspectButton({ onClick, title, label = "MQL" }) {
+  return (
+    <button
+      type="button"
+      className="btn btn-sm"
+      title={title}
+      aria-label={title}
+      onClick={onClick}
+      style={{
+        padding: "0.18rem 0.42rem",
+        fontSize: "0.7rem",
+        gap: "0.25rem",
+        display: "inline-flex",
+        alignItems: "center",
+      }}
+    >
+      <Code2 size={12} aria-hidden="true" />
+      {label ? <span>{label}</span> : null}
+    </button>
+  );
+}
+
+const MODE_LABELS = {
+  browse: "browse",
+  keyword: "keyword search",
+  semantic: "semantic search",
+};
+
+// Dropdown options come from the server's facet buckets (counts reflect the other active filters).
+// The selected value is kept even when its count is zero, so the control stays in sync.
+function facetOptions(data, key, selected) {
+  const rows = (data?.facets?.[key]?.buckets || []).map((b) => ({ value: b.value, count: b.count }));
+  if (selected && !rows.some((r) => r.value === selected)) {
+    rows.push({ value: selected, count: 0 });
+  }
+  return rows;
+}
+
+function facetSuffix(data, key, value) {
+  if (!data?.facets) return "";
+  const count = data.facets[key]?.buckets.find((b) => b.value === value)?.count ?? 0;
+  return ` (${count})`;
+}
 
 export function CatalogPage({
   meta,
@@ -17,7 +61,26 @@ export function CatalogPage({
   const [error, setError] = useState(null);
   const [selectedSkuId, setSelectedSkuId] = useState(null);
   const [selectedDetail, setSelectedDetail] = useState(null);
+  const [skuDetailInspector, setSkuDetailInspector] = useState(null);
+  const [activeInspector, setActiveInspector] = useState(null);
+  const [inspectorTitle, setInspectorTitle] = useState(
+    "Catalog Query Inspector (Sanitized MQL + $graphLookup + Evidence Paths)",
+  );
+  const [requestedTab, setRequestedTab] = useState(null);
+  const [tabRequestKey, setTabRequestKey] = useState(0);
+  const inspectorRef = useRef(null);
   const [cursorHistory, setCursorHistory] = useState([]);
+
+  const openInspector = (payload, title) => {
+    if (!payload) return;
+    setActiveInspector(payload);
+    if (title) setInspectorTitle(title);
+    setRequestedTab("mql");
+    setTabRequestKey((k) => k + 1);
+    requestAnimationFrame(() => {
+      inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   useEffect(() => {
     let active = true;
@@ -31,17 +94,24 @@ export function CatalogPage({
         conceptId: filters.conceptId,
         includeDescendants: filters.conceptId ? String(filters.includeDescendants) : undefined,
         hops: filters.conceptId ? filters.hops : undefined,
+        brand: filters.brand,
+        packaging: filters.packaging,
         theaterCircuit: filters.theaterCircuit,
         genre: filters.genre,
         preparation: filters.preparation,
         condition: filters.condition,
         search: filters.search,
+        searchMode: filters.searchMode,
         limit: filters.limit || 25,
         cursor: filters.cursor || undefined,
       })
       .then((res) => {
         if (!active) return;
         setData(res);
+        if (res.inspector) {
+          setActiveInspector(res.inspector);
+          setInspectorTitle("Catalog Query Inspector (Sanitized MQL + $graphLookup + Evidence Paths)");
+        }
         const firstId = res.items?.[0]?._id || null;
         setSelectedSkuId((prev) =>
           prev && res.items?.some((item) => item._id === prev) ? prev : firstId,
@@ -62,13 +132,17 @@ export function CatalogPage({
   useEffect(() => {
     if (!selectedSkuId) {
       setSelectedDetail(null);
+      setSkuDetailInspector(null);
       return;
     }
     let active = true;
     api
       .getSku(selectedSkuId)
       .then((res) => {
-        if (active) setSelectedDetail(res.sku);
+        if (active) {
+          setSelectedDetail(res.sku);
+          setSkuDetailInspector(res.inspector || null);
+        }
       })
       .catch(() => {});
     return () => {
@@ -106,8 +180,11 @@ export function CatalogPage({
       theaterCircuit: "",
       genre: "",
       preparation: "",
+      brand: "",
+      packaging: "",
       condition: "",
       search: "",
+      searchMode: "keyword",
       limit: 25,
       cursor: "",
     });
@@ -127,10 +204,23 @@ export function CatalogPage({
             <Search size={16} color="#00ed64" aria-hidden="true" />
             <span>Merchant SKU Catalog &amp; Explainable Expansion</span>
           </span>
-          <button type="button" className="btn btn-sm" onClick={clearFilters}>
-            <RotateCcw size={13} />
-            Reset Filters
-          </button>
+          <div className="row-wrap">
+            {data?.inspector ? (
+              <InspectButton
+                title="Inspect Facet & Expansion MQL"
+                onClick={() =>
+                  openInspector(
+                    { ...data.inspector, operation: "querySkuFacets" },
+                    "Facet & Category Expansion MQL",
+                  )
+                }
+              />
+            ) : null}
+            <button type="button" className="btn btn-sm" onClick={clearFilters}>
+              <RotateCcw size={13} />
+              Reset Filters
+            </button>
+          </div>
         </div>
 
         <div className="filters-grid">
@@ -145,7 +235,7 @@ export function CatalogPage({
               <option value="">All merchants</option>
               {(meta?.merchants || []).map((m) => (
                 <option key={m.merchantId} value={m.merchantId}>
-                  {m.merchantId} · {m.name} ({m.merchantType})
+                  {m.merchantId} · {m.name} ({m.merchantType}){facetSuffix(data, "merchantId", m.merchantId)}
                 </option>
               ))}
             </select>
@@ -227,7 +317,7 @@ export function CatalogPage({
           </div>
 
           <div className="field">
-            <label htmlFor="cat-search">Text Search (Name/Desc/SKU)</label>
+            <label htmlFor="cat-search">Text Search (Name/Brand/Desc/SKU)</label>
             <input
               id="cat-search"
               className="input"
@@ -235,6 +325,19 @@ export function CatalogPage({
               value={filters.search}
               onChange={(e) => updateFilter({ search: e.target.value })}
             />
+          </div>
+
+          <div className="field">
+            <label htmlFor="cat-search-mode">Search Mode</label>
+            <select
+              id="cat-search-mode"
+              className="select"
+              value={filters.searchMode || "keyword"}
+              onChange={(e) => updateFilter({ searchMode: e.target.value })}
+            >
+              <option value="keyword">Keyword (Atlas Search)</option>
+              <option value="semantic">Semantic (Vector Search)</option>
+            </select>
           </div>
         </div>
 
@@ -252,10 +355,11 @@ export function CatalogPage({
               onChange={(e) => updateFilter({ theaterCircuit: e.target.value })}
             >
               <option value="">Any circuit</option>
-              <option value="broadway">broadway</option>
-              <option value="off-broadway">off-broadway</option>
-              <option value="off-off-broadway">off-off-broadway</option>
-              <option value="unknown">unknown</option>
+              {facetOptions(data, "theaterCircuit", filters.theaterCircuit).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -268,12 +372,11 @@ export function CatalogPage({
               onChange={(e) => updateFilter({ genre: e.target.value })}
             >
               <option value="">Any genre</option>
-              <option value="drama">drama</option>
-              <option value="comedy">comedy</option>
-              <option value="musical comedy">musical comedy</option>
-              <option value="jazz">jazz</option>
-              <option value="bebop">bebop</option>
-              <option value="blues">blues</option>
+              {facetOptions(data, "genre", filters.genre).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -286,10 +389,11 @@ export function CatalogPage({
               onChange={(e) => updateFilter({ preparation: e.target.value })}
             >
               <option value="">Any preparation</option>
-              <option value="grilled">grilled</option>
-              <option value="baked">baked</option>
-              <option value="seared">seared</option>
-              <option value="raw">raw</option>
+              {facetOptions(data, "preparation", filters.preparation).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -302,8 +406,45 @@ export function CatalogPage({
               onChange={(e) => updateFilter({ condition: e.target.value })}
             >
               <option value="">Any condition</option>
-              <option value="new">new</option>
-              <option value="refurbished">refurbished</option>
+              {facetOptions(data, "condition", filters.condition).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="cat-brand">Facet: Brand</label>
+            <select
+              id="cat-brand"
+              className="select"
+              value={filters.brand || ""}
+              onChange={(e) => updateFilter({ brand: e.target.value })}
+            >
+              <option value="">Any brand</option>
+              {facetOptions(data, "brand", filters.brand).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="cat-packaging">Facet: Packaging</label>
+            <select
+              id="cat-packaging"
+              className="select"
+              value={filters.packaging || ""}
+              onChange={(e) => updateFilter({ packaging: e.target.value })}
+            >
+              <option value="">Any packaging</option>
+              {facetOptions(data, "packaging", filters.packaging).map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.value} ({o.count})
+                </option>
+              ))}
             </select>
           </div>
 
@@ -323,6 +464,13 @@ export function CatalogPage({
         </div>
       </section>
 
+      {data?.mode === "semantic" ? (
+        <div className="callout">
+          Semantic results: facet counts are computed over the top {data.totalCount} vector matches after filters
+          are applied, so they are not disjunctive. Keyword mode counts every match.
+        </div>
+      ) : null}
+
       {error ? <div className="callout callout-err">{error}</div> : null}
 
       <div className="grid-2">
@@ -333,6 +481,7 @@ export function CatalogPage({
               <span>Matching Merchant SKUs</span>
               {data ? (
                 <>
+                  <span className="badge badge-muted">{MODE_LABELS[data.mode] || data.mode}</span>
                   <span className="badge badge-accepted">
                     {data.returnedCount} of {data.totalCount} total
                   </span>
@@ -347,6 +496,17 @@ export function CatalogPage({
             </span>
 
             <div className="row-wrap">
+              {data?.inspector ? (
+                <InspectButton
+                  title="Inspect Matching SKUs MQL"
+                  onClick={() =>
+                    openInspector(
+                      data.inspector,
+                      "Matching Merchant SKUs MQL",
+                    )
+                  }
+                />
+              ) : null}
               <button
                 type="button"
                 className="btn btn-sm"
@@ -460,7 +620,17 @@ export function CatalogPage({
               <Layers size={16} color="#06b6d4" aria-hidden="true" />
               <span>Merchant SKU Detail</span>
             </span>
-            {activeSku ? <span className="badge badge-muted">{activeSku._id}</span> : null}
+            <div className="row-wrap">
+              {skuDetailInspector ? (
+                <InspectButton
+                  title="Inspect SKU Detail MQL"
+                  onClick={() =>
+                    openInspector(skuDetailInspector, `Merchant SKU Detail MQL (${activeSku?._id || ""})`)
+                  }
+                />
+              ) : null}
+              {activeSku ? <span className="badge badge-muted">{activeSku._id}</span> : null}
+            </div>
           </div>
 
           {!activeSku ? (
@@ -592,8 +762,11 @@ export function CatalogPage({
       </div>
 
       <QueryInspector
-        inspector={data?.inspector}
-        title="Catalog Query Inspector (Sanitized MQL + $graphLookup + Evidence Paths)"
+        inspector={activeInspector || data?.inspector}
+        title={inspectorTitle}
+        containerRef={inspectorRef}
+        requestedTab={requestedTab}
+        tabRequestKey={tabRequestKey}
       />
     </div>
   );

@@ -1,5 +1,61 @@
 import React, { useEffect, useState } from "react";
-import { ChevronDown, ChevronRight, Terminal } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Copy, Terminal } from "lucide-react";
+
+function CopyableMqlBlock({ code }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Fallback for non-HTTPS / restricted clipboard contexts
+      const textarea = document.createElement("textarea");
+      textarea.value = code;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    }
+  };
+
+  return (
+    <div style={{ position: "relative" }}>
+      <button
+        type="button"
+        className="btn btn-sm"
+        onClick={handleCopy}
+        title={copied ? "Copied MQL" : "Copy MQL"}
+        aria-label={copied ? "Copied MQL" : "Copy MQL"}
+        style={{
+          position: "absolute",
+          top: "0.45rem",
+          right: "0.45rem",
+          padding: "0.2rem 0.45rem",
+          fontSize: "0.7rem",
+          gap: "0.25rem",
+          display: "inline-flex",
+          alignItems: "center",
+          zIndex: 1,
+          background: copied ? "rgba(0, 237, 100, 0.16)" : "rgba(0, 20, 29, 0.88)",
+          borderColor: copied ? "var(--accent)" : undefined,
+          color: copied ? "var(--accent)" : undefined,
+        }}
+      >
+        {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+        <span>{copied ? "Copied" : "Copy"}</span>
+      </button>
+      <pre className="inspector-pre" style={{ paddingRight: "4.6rem" }}>
+        {code}
+      </pre>
+    </div>
+  );
+}
 
 function formatJson(value, indent = 2) {
   return JSON.stringify(value, null, indent);
@@ -41,9 +97,9 @@ function formatFindCall(collection, filter, { sort, limit, maxTimeMS, varSubstit
   return call;
 }
 
-function formatInspectorAsMongoCalls(inspector) {
+function getInspectorMongoCalls(inspector) {
   if (!inspector || typeof inspector !== "object") {
-    return "";
+    return [];
   }
 
   const calls = [];
@@ -59,28 +115,64 @@ function formatInspectorAsMongoCalls(inspector) {
         calls.push(
           `// 1. Expand category descendants (${selectedId}, hops: ${inspector.categoryExpansion.hops})\n` +
             `const expansion = db.taxonomy_nodes.aggregate(${formatJson(inspector.categoryExpansion.pipeline)}).toArray();\n` +
-            `const conceptIds = [...new Set([${JSON.stringify(selectedId)}, ...expansion.flatMap((d) => d.hierarchyEdges.map((e) => e.targetID))])];\n` +
+            `const conceptIds = [...new Set([${JSON.stringify(selectedId)}, ...expansion.flatMap((d) => d.traversedEdges.map((e) => e.targetID))])];\n` +
             `// conceptIds = ${JSON.stringify(resolvedIds)}`,
         );
       }
 
-      const varToken = "__CONCEPT_IDS_VAR__";
-      const filter = hasExpansion
-        ? replaceConceptIdsWithVar(inspector.mqlFilter || {}, varToken)
-        : inspector.mqlFilter || {};
-      const findCall = formatFindCall(collection, filter, {
-        sort: inspector.sort,
-        limit: inspector.limits?.requestedLimit,
-        maxTimeMS,
-        varSubstitutions: hasExpansion ? { [varToken]: "conceptIds" } : undefined,
-      });
-      calls.push(hasExpansion ? `// 2. Query matching SKUs\n${findCall}` : findCall);
-      return calls.join("\n\n");
+      if (inspector.resultsPipeline) {
+        const stepLabel = hasExpansion ? "// 2. " : "// ";
+        const modeDesc =
+          inspector.mode === "semantic"
+            ? "Semantic vector search ($vectorSearch)"
+            : "Keyword search ($search) + structured filters";
+        calls.push(
+          `${stepLabel}${modeDesc}\ndb.${collection}.aggregate(${formatJson(inspector.resultsPipeline)})`,
+        );
+      } else {
+        const varToken = "__CONCEPT_IDS_VAR__";
+        const filter = hasExpansion
+          ? replaceConceptIdsWithVar(inspector.mqlFilter || {}, varToken)
+          : inspector.mqlFilter || {};
+        const findCall = formatFindCall(collection, filter, {
+          sort: inspector.sort,
+          limit: inspector.limits?.requestedLimit,
+          maxTimeMS,
+          varSubstitutions: hasExpansion ? { [varToken]: "conceptIds" } : undefined,
+        });
+        calls.push(hasExpansion ? `// 2. Query matching SKUs\n${findCall}` : findCall);
+      }
+      return calls;
+    }
+
+    case "querySkuFacets": {
+      const collection = inspector.collection || "merchant_skus";
+      const hasExpansion = Boolean(inspector.categoryExpansion?.pipeline);
+      if (hasExpansion) {
+        const selectedId = inspector.categoryExpansion.selectedConceptId;
+        calls.push(
+          `// 1. Expand category descendants (${selectedId}, hops: ${inspector.categoryExpansion.hops})\n` +
+            `db.taxonomy_nodes.aggregate(${formatJson(inspector.categoryExpansion.pipeline)})`,
+        );
+      }
+      if (inspector.facetPipeline) {
+        const prefix = hasExpansion ? "// 2. " : "// ";
+        calls.push(
+          `${prefix}Disjunctive facet counts ($facet — each facet excludes its own filter)\n` +
+            `db.${collection}.aggregate(${formatJson(inspector.facetPipeline)})`,
+        );
+      } else if (inspector.resultsPipeline) {
+        calls.push(
+          `// Semantic mode: facet counts are computed in memory over the top $vectorSearch candidates\n` +
+            `db.${collection}.aggregate(${formatJson(inspector.resultsPipeline)})`,
+        );
+      }
+      return calls;
     }
 
     case "getSkuById": {
       const collection = inspector.collection || "merchant_skus";
-      return `db.${collection}.findOne(${formatJson(inspector.filter || {})})`;
+      return [`db.${collection}.findOne(${formatJson(inspector.filter || {})})`];
     }
 
     case "getTaxonomyTree": {
@@ -88,7 +180,7 @@ function formatInspectorAsMongoCalls(inspector) {
       for (const q of queries) {
         calls.push(formatFindCall(q.collection, q.filter, { maxTimeMS }));
       }
-      return calls.join("\n\n");
+      return calls;
     }
 
     case "expandConcept": {
@@ -111,7 +203,7 @@ function formatInspectorAsMongoCalls(inspector) {
           : filter;
         calls.push(formatFindCall(collection, mqlFilter, { maxTimeMS }));
       }
-      return calls.join("\n\n");
+      return calls;
     }
 
     case "getConceptDetail": {
@@ -124,7 +216,7 @@ function formatInspectorAsMongoCalls(inspector) {
       if (inspector.lateralFilter) {
         calls.push(formatFindCall("taxonomy_edges", inspector.lateralFilter, { maxTimeMS }));
       }
-      return calls.join("\n\n");
+      return calls;
     }
 
     case "listTaggingState": {
@@ -138,7 +230,7 @@ function formatInspectorAsMongoCalls(inspector) {
           }),
         );
       }
-      return calls.join("\n\n");
+      return calls;
     }
 
     case "createTaggingSuggestion": {
@@ -148,29 +240,31 @@ function formatInspectorAsMongoCalls(inspector) {
         ...(inspector.branchConceptId ? { branchConceptId: inspector.branchConceptId } : {}),
         candidateIds: inspector.candidateIds || [],
       };
-      return (
+      return [
         "// Persist pending tagging review (merchant_skus unmodified)\n" +
-        `db.tagging_reviews.insertOne(${formatJson(doc)})`
-      );
+          `db.tagging_reviews.insertOne(${formatJson(doc)})`,
+      ];
     }
 
     case "applyReviewDecision": {
       return [
-        "// Multi-document ACID transaction",
-        "session.withTransaction(() => {",
-        `  db.merchant_skus.updateOne(${formatJson({ _id: inspector.skuId }, 0)}, ${formatJson({ $set: { conceptIds: inspector.resultingConceptIds || [] } }, 0)});`,
-        `  db.tagging_reviews.updateOne(${formatJson({ _id: inspector.reviewId }, 0)}, ${formatJson({ $set: { status: "reviewed" } }, 0)});`,
-        "});",
-      ].join("\n");
+        [
+          "// Multi-document ACID transaction",
+          "session.withTransaction(() => {",
+          `  db.merchant_skus.updateOne(${formatJson({ _id: inspector.skuId }, 0)}, ${formatJson({ $set: { conceptIds: inspector.resultingConceptIds || [] } }, 0)});`,
+          `  db.tagging_reviews.updateOne(${formatJson({ _id: inspector.reviewId }, 0)}, ${formatJson({ $set: { status: "reviewed" } }, 0)});`,
+          "});",
+        ].join("\n"),
+      ];
     }
 
     default:
-      return formatJson(inspector);
+      return [formatJson(inspector)];
   }
 }
 
-function formatPreLlmQueries(preLlm) {
-  if (!preLlm) return "";
+function getPreLlmQueries(preLlm) {
+  if (!preLlm) return [];
   const lines = [];
   if (preLlm.skuQuery) {
     lines.push(
@@ -183,7 +277,7 @@ function formatPreLlmQueries(preLlm) {
         `db.taxonomy_nodes.aggregate(${formatJson(preLlm.pipeline)})`,
     );
   }
-  return lines.join("\n\n");
+  return lines;
 }
 
 export function QueryInspector({
@@ -336,7 +430,11 @@ export function QueryInspector({
               ) : null}
               <div>
                 <div className="kv-key">Pre-LLM MongoDB Aggregation</div>
-                <pre className="inspector-pre">{formatPreLlmQueries(preLlm)}</pre>
+                <div className="stack-sm">
+                  {getPreLlmQueries(preLlm).map((code, idx) => (
+                    <CopyableMqlBlock key={idx} code={code} />
+                  ))}
+                </div>
               </div>
               <div>
                 <div className="kv-key">
@@ -409,7 +507,11 @@ export function QueryInspector({
                 </div>
               ) : null}
 
-              <pre className="inspector-pre">{formatInspectorAsMongoCalls(inspector)}</pre>
+              <div className="stack-sm">
+                {getInspectorMongoCalls(inspector).map((code, idx) => (
+                  <CopyableMqlBlock key={idx} code={code} />
+                ))}
+              </div>
             </>
           )}
         </div>
