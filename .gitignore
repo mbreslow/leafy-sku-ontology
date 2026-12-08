@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.local-mongo/
+.local-mongo.uri
+frontend/dist/
+dist/
+*.log
+.DS_Store

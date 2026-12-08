@@ -1,0 +1,23 @@
+{
+  "name": "leafy-sku-ontology-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "leafy SKU Ontology Demo MVP - MongoDB + Express + React/Vite/D3",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "db": "node backend/src/scripts/db.js",
+    "indexes": "node backend/src/scripts/indexes.js",
+    "seed": "node backend/src/scripts/seed.js",
+    "reset": "node backend/src/scripts/reset.js",
+    "bench": "node backend/src/scripts/bench.js",
+    "test": "node --test backend/tests/runTests.js",
+    "dev:backend": "node backend/src/server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:app": "npx --yes concurrently -n api,web -c green,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm --prefix frontend run build",
+    "dev": "npx --yes concurrently -n db,api,web -c cyan,green,magenta \"npm run db\" \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

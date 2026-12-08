@@ -1,0 +1,80 @@
+import { Router } from "express";
+import { getConfig } from "../config.js";
+import { getClient, getDb } from "../db/client.js";
+import {
+  applyReviewDecision,
+  createTaggingSuggestion,
+  listTaggingState,
+} from "../services/taggingService.js";
+
+const router = Router();
+
+router.get("/", async (req, res, next) => {
+  try {
+    const db = getDb();
+    const cfg = getConfig();
+    const data = await listTaggingState(db, cfg.taxonomyVersion);
+    res.json({
+      ...data,
+      liveLlmConfigured: cfg.llm.configured,
+      liveModel: cfg.llm.configured ? cfg.llm.model : null,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post("/suggest", async (req, res, next) => {
+  try {
+    const db = getDb();
+    const { taxonomyVersion } = getConfig();
+    const { skuId, mode = "replay", branchConceptId = null } = req.body || {};
+    if (!skuId || typeof skuId !== "string") {
+      return res.status(400).json({ error: "skuId is required." });
+    }
+    const result = await createTaggingSuggestion(db, {
+      skuId,
+      mode,
+      branchConceptId: branchConceptId || null,
+      taxonomyVersion,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    if (err.name === "LiveLlmError") {
+      return res.status(err.status || 502).json({
+        error: err.message,
+        code: err.code,
+        mode: "live",
+        canSwitchToReplay: true,
+      });
+    }
+    next(err);
+  }
+});
+
+router.post("/:reviewId/decision", async (req, res, next) => {
+  try {
+    const db = getDb();
+    const client = getClient();
+    const { taxonomyVersion, reviewerIdentity } = getConfig();
+    const reviewId = decodeURIComponent(req.params.reviewId);
+    const { decisions, removeConceptIds } = req.body || {};
+
+    if (!decisions || typeof decisions !== "object") {
+      return res.status(400).json({ error: "decisions map is required." });
+    }
+
+    const result = await applyReviewDecision(db, client, {
+      reviewId,
+      decisions,
+      removeConceptIds,
+      reviewerIdentity,
+      taxonomyVersion,
+    });
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;
