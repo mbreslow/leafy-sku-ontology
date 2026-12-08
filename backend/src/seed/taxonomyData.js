@@ -319,6 +319,34 @@ export const TAXONOMY_NODES = [
     description: "Roasted, salted, or spiced snack nuts and nut mixes",
     taxonomyVersion: TAXONOMY_VERSION,
   },
+  {
+    _id: "desserts",
+    label: "Desserts",
+    synonyms: ["sweets", "pastry", "after-dinner dessert"],
+    description: "Sweet prepared dishes and confections served after a meal",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "cake",
+    label: "Cake",
+    synonyms: ["layer cake", "cheesecake", "torte"],
+    description: "Baked sweet cakes and tortes served by the slice or whole",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "appetizers",
+    label: "Appetizers",
+    synonyms: ["starters", "small plates", "hors d'oeuvres"],
+    description: "Savory first-course dishes and shareable small plates",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "salads",
+    label: "Salads",
+    synonyms: ["green salad", "caesar salad", "starter salad"],
+    description: "Chilled or warm composed salads served as starters or light dishes",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
 
   // Household branch
   {
@@ -640,6 +668,48 @@ export const TAXONOMY_NODES = [
     description: "Staged dramatic works set to live orchestral and vocal music",
     taxonomyVersion: TAXONOMY_VERSION,
   },
+  {
+    _id: "tours",
+    label: "Tours",
+    synonyms: ["guided tour", "sightseeing tour", "city tour"],
+    description: "Guided cultural, architectural, culinary, or neighborhood tours",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "walking-tours",
+    label: "Walking tours",
+    synonyms: ["historic walk", "architectural walking tour"],
+    description: "Guided on-foot tours exploring neighborhoods, architecture, and landmarks",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "food-tours",
+    label: "Food tours",
+    synonyms: ["culinary tour", "tasting tour"],
+    description: "Guided multi-stop tasting tours featuring local eateries and markets",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "museums",
+    label: "Museums",
+    synonyms: ["museum admission", "exhibition ticket", "gallery pass"],
+    description: "Timed-entry tickets and passes for museums and curated exhibitions",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "art-museums",
+    label: "Art museums",
+    synonyms: ["modern art museum", "fine art gallery"],
+    description: "Museums dedicated to visual arts, sculpture, and contemporary exhibitions",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
+  {
+    _id: "history-museums",
+    label: "History museums",
+    synonyms: ["natural history museum", "heritage museum"],
+    description: "Museums preserving historical artifacts, heritage, and natural history",
+    taxonomyVersion: TAXONOMY_VERSION,
+  },
 ];
 
 const PARENT_CHILD_PAIRS = [
@@ -689,6 +759,10 @@ const PARENT_CHILD_PAIRS = [
   ["chips", "potato-chips"],
   ["snack", "pretzels"],
   ["snack", "nuts"],
+  ["food", "desserts"],
+  ["desserts", "cake"],
+  ["food", "appetizers"],
+  ["appetizers", "salads"],
 
   // Household
   ["household", "cleaning-supplies"],
@@ -737,6 +811,12 @@ const PARENT_CHILD_PAIRS = [
   ["live-music", "electronic"],
   ["live-music", "folk"],
   ["live-music", "pop"],
+  ["experience", "tours"],
+  ["tours", "walking-tours"],
+  ["tours", "food-tours"],
+  ["experience", "museums"],
+  ["museums", "art-museums"],
+  ["museums", "history-museums"],
 ];
 
 // Symmetric lateral relationships stored once with sorted endpoint IDs (sourceID < targetID)
@@ -751,6 +831,8 @@ const LATERAL_PAIRS = [
   ["power-banks", "wall-chargers"],
   ["oysters", "shrimp"],
   ["folk", "indie-rock"],
+  ["art-museums", "history-museums"],
+  ["food-tours", "walking-tours"],
 ];
 
 export const TAXONOMY_EDGES = [

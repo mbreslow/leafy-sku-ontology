@@ -100288,5 +100288,6385 @@
     "tagStatus": "accepted",
     "taxonomyVersion": "demo-v1",
     "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-APP01",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-APP01",
+    "canonicalProductId": null,
+    "name": "Pretzel Bites with Beer Cheese",
+    "description": "Warm baked pretzel pieces are served with house beer cheese and whole-grain mustard.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked and served warm",
+      "packaging": "shareable plate",
+      "portionSize": "12 pieces"
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-APP02",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-APP02",
+    "canonicalProductId": null,
+    "name": "Buffalo Cauliflower",
+    "description": "Crisp-fried cauliflower florets are tossed in house buffalo sauce and served with blue cheese dip.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "fried and sauced to order",
+      "packaging": "shareable plate",
+      "dietaryNotes": [
+        "vegetarian"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-APP03",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-APP03",
+    "canonicalProductId": null,
+    "name": "Crispy Chicken Tenders",
+    "description": "Buttermilk-marinated chicken tenders are fried and served with smoked honey mustard.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "buttermilk-marinated and fried",
+      "packaging": "plate",
+      "portionSize": "4 tenders"
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-SAL01",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-SAL01",
+    "canonicalProductId": null,
+    "name": "Kale Caesar Salad",
+    "description": "Tuscan kale is tossed with Caesar dressing, shaved Parmesan, and toasted sourdough crumbs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "tossed to order",
+      "packaging": "salad bowl",
+      "dietaryNotes": [
+        "vegetarian"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-SAL02",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-SAL02",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Goat Cheese Salad",
+    "description": "Roasted beets, whipped goat cheese, arugula, and candied walnuts are served with citrus vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "beets roasted in house",
+      "packaging": "salad bowl",
+      "dietaryNotes": [
+        "vegetarian",
+        "contains nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-SAL03",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-SAL03",
+    "canonicalProductId": null,
+    "name": "Chopped Cobb Salad",
+    "description": "Romaine, grilled chicken, bacon, avocado, egg, and tomato are served with ranch dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "chicken grilled to order",
+      "packaging": "salad bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-CAK01",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-CAK01",
+    "canonicalProductId": null,
+    "name": "New York Cheesecake",
+    "description": "A slice of dense cream cheese cake is served on a graham cracker crust.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "baked in house",
+      "packaging": "single slice",
+      "allergens": [
+        "dairy",
+        "wheat",
+        "eggs"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-CAK02",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-CAK02",
+    "canonicalProductId": null,
+    "name": "Chocolate Fudge Layer Cake",
+    "description": "Chocolate sponge layers are filled and coated with dark chocolate fudge frosting.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "layered cake",
+      "packaging": "single slice",
+      "allergens": [
+        "dairy",
+        "wheat",
+        "eggs"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-CAK03",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-CAK03",
+    "canonicalProductId": null,
+    "name": "Carrot Cake with Cream Cheese Frosting",
+    "description": "Spiced carrot cake with walnuts is finished with cream cheese frosting.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10.5,
+      "preparation": "baked in house",
+      "packaging": "single slice",
+      "allergens": [
+        "dairy",
+        "wheat",
+        "eggs",
+        "nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-DES01",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-DES01",
+    "canonicalProductId": null,
+    "name": "Warm Apple Crisp",
+    "description": "Cinnamon-baked apples are topped with oat crumble and served warm with vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "baked to order",
+      "packaging": "dessert bowl",
+      "allergens": [
+        "dairy",
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-DES02",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-DES02",
+    "canonicalProductId": null,
+    "name": "Bourbon-Free Bread Pudding",
+    "description": "Brioche cubes are baked with vanilla custard and served with salted caramel sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9.5,
+      "preparation": "custard-baked",
+      "packaging": "dessert bowl",
+      "allergens": [
+        "dairy",
+        "wheat",
+        "eggs"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m03:G2-DES03",
+    "merchantId": "m03",
+    "sourceSkuId": "G2-DES03",
+    "canonicalProductId": null,
+    "name": "Lemon Panna Cotta",
+    "description": "Silky vanilla panna cotta is topped with lemon curd and fresh berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "chilled",
+      "packaging": "glass cup",
+      "allergens": [
+        "dairy"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Midtown Taproom",
+      "merchantType": "restaurant_bar",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-101",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-101",
+    "canonicalProductId": null,
+    "name": "Warm Apple Tart",
+    "description": "A flaky pastry tart filled with cinnamon-spiced apples and served warm.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked to order",
+      "packaging": "plated"
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-102",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-102",
+    "canonicalProductId": null,
+    "name": "Dark Chocolate Pot de Crème",
+    "description": "A chilled dark chocolate custard finished with whipped cream and cocoa nibs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "chilled",
+      "packaging": "glass ramekin"
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-103",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-103",
+    "canonicalProductId": null,
+    "name": "Lemon Olive Oil Panna Cotta",
+    "description": "A silky panna cotta with lemon zest and extra-virgin olive oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "chilled",
+      "packaging": "plated"
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-104",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-104",
+    "canonicalProductId": null,
+    "name": "New York Cheesecake",
+    "description": "A dense cream cheese cake with a graham cracker crust and berry compote.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "baked",
+      "packaging": "single slice",
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-105",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-105",
+    "canonicalProductId": null,
+    "name": "Carrot Cake Slice",
+    "description": "Spiced carrot cake layered with cream cheese frosting and toasted pecans.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked",
+      "packaging": "single slice",
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "tree nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-106",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-106",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Cake",
+    "description": "A rich flourless chocolate cake served with raspberry coulis.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked",
+      "packaging": "single slice",
+      "allergens": [
+        "milk",
+        "eggs"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-107",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-107",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly fried calamari rings served with lemon and house marinara.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "fried",
+      "packaging": "plated",
+      "allergens": [
+        "mollusks",
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-108",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-108",
+    "canonicalProductId": null,
+    "name": "Burrata and Heirloom Tomato",
+    "description": "Fresh burrata and seasonal heirloom tomatoes are served with basil and grilled bread.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "assembled",
+      "packaging": "plated",
+      "allergens": [
+        "milk",
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-109",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-109",
+    "canonicalProductId": null,
+    "name": "Hudson Valley Duck Rillettes",
+    "description": "Slow-cooked duck rillettes are served with cornichons and toasted country bread.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "slow-cooked",
+      "packaging": "plated",
+      "allergens": [
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-110",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-110",
+    "canonicalProductId": null,
+    "name": "Little Gem Caesar Salad",
+    "description": "Little gem lettuce is tossed with Caesar dressing, Parmesan, and sourdough croutons.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "tossed to order",
+      "packaging": "plated",
+      "allergens": [
+        "milk",
+        "eggs",
+        "wheat",
+        "fish"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-111",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-111",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Citrus Salad",
+    "description": "Roasted beets and orange segments are served over arugula with goat cheese and pistachios.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "roasted and assembled",
+      "packaging": "plated",
+      "allergens": [
+        "milk",
+        "tree nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m01:G2-112",
+    "merchantId": "m01",
+    "sourceSkuId": "G2-112",
+    "canonicalProductId": null,
+    "name": "Grilled Shrimp and Avocado Salad",
+    "description": "Grilled shrimp and avocado are served with mixed greens, cucumber, and lime vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "preparation": "grilled and assembled",
+      "packaging": "plated",
+      "allergens": [
+        "crustaceans"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Harbor Bistro",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-APP-101",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-APP-101",
+    "canonicalProductId": null,
+    "name": "New England Clam Chowder Cup",
+    "description": "Creamy chowder with chopped clams, potatoes, and oyster crackers.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "hot soup",
+      "portionOz": 8,
+      "region": "New England"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "STARTER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-APP-102",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-APP-102",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly fried calamari served with lemon and house marinara.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "fried",
+      "portionOz": 7,
+      "sauce": "marinara"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "STARTER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-APP-103",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-APP-103",
+    "canonicalProductId": null,
+    "name": "Whipped Ricotta Crostini",
+    "description": "Toasted baguette slices topped with whipped ricotta, honey, and thyme.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "toasted",
+      "pieceCount": 4,
+      "cheese": "ricotta"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "STARTER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-APP-104",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-APP-104",
+    "canonicalProductId": null,
+    "name": "Crab-Stuffed Mushrooms",
+    "description": "Baked button mushrooms filled with seasoned lump crab and breadcrumbs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "baked",
+      "pieceCount": 5,
+      "primaryIngredient": "lump crab"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "STARTER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-SAL-201",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-SAL-201",
+    "canonicalProductId": null,
+    "name": "Beacon Hill Cobb Salad",
+    "description": "Romaine salad with grilled chicken, bacon, egg, avocado, and blue cheese.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "greens": "romaine",
+      "protein": "grilled chicken",
+      "dressing": "herb vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-SAL-202",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-SAL-202",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Goat Cheese Salad",
+    "description": "Roasted beets and chèvre sit over arugula with walnuts and citrus dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "greens": "arugula",
+      "cheese": "goat cheese",
+      "dressing": "citrus"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-SAL-203",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-SAL-203",
+    "canonicalProductId": null,
+    "name": "Lobster Garden Salad",
+    "description": "Chilled Maine lobster is served with mixed greens, cucumber, and lemon vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 29,
+      "greens": "mixed greens",
+      "protein": "Maine lobster",
+      "dressing": "lemon vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-CAK-301",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-CAK-301",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Torte",
+    "description": "Dense flourless chocolate torte is finished with cocoa and raspberry coulis.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "flavor": "dark chocolate",
+      "portion": "single slice",
+      "dietary": "gluten-free"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-CAK-302",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-CAK-302",
+    "canonicalProductId": null,
+    "name": "Lemon Olive Oil Cake",
+    "description": "Moist olive oil cake with lemon zest is served with seasonal berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "flavor": "lemon",
+      "portion": "single slice",
+      "preparation": "baked"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-CAK-303",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-CAK-303",
+    "canonicalProductId": null,
+    "name": "Carrot Cake with Cream Cheese Frosting",
+    "description": "Spiced carrot cake layers are covered with cream cheese frosting and toasted pecans.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "flavor": "carrot spice",
+      "portion": "single slice",
+      "topping": "toasted pecans"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-DES-401",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-DES-401",
+    "canonicalProductId": null,
+    "name": "Vanilla Bean Crème Brûlée",
+    "description": "Vanilla custard is finished with a thin layer of caramelized sugar.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "flavor": "vanilla bean",
+      "portion": "individual ramekin",
+      "preparation": "baked custard"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m17:G2-DES-402",
+    "merchantId": "m17",
+    "sourceSkuId": "G2-DES-402",
+    "canonicalProductId": null,
+    "name": "Warm Apple Crisp",
+    "description": "Baked apples with cinnamon oat crumble are served warm with vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "flavor": "cinnamon apple",
+      "portion": "individual",
+      "servedWith": "vanilla ice cream"
+    },
+    "sourceMetadata": {
+      "merchantName": "Beacon Hill Brasserie",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-APP201",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-APP201",
+    "canonicalProductId": null,
+    "name": "Burrata with Heirloom Tomatoes",
+    "description": "Fresh burrata is served with sliced heirloom tomatoes, basil, and toasted country bread.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "chilled",
+      "cheese": "burrata",
+      "accompaniments": [
+        "heirloom tomatoes",
+        "basil",
+        "country bread"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-APP202",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-APP202",
+    "canonicalProductId": null,
+    "name": "Crispy Artichoke Hearts",
+    "description": "Golden-fried artichoke hearts are served with lemon aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "fried",
+      "servingSize": "6 pieces",
+      "sauce": "lemon aioli"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-APP203",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-APP203",
+    "canonicalProductId": null,
+    "name": "Beef Carpaccio",
+    "description": "Thinly sliced raw beef is dressed with lemon, capers, shaved Parmigiano, and arugula.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "chilled",
+      "protein": "beef",
+      "cheese": "Parmigiano-Reggiano"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-SAL204",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-SAL204",
+    "canonicalProductId": null,
+    "name": "Tuscan Kale Salad",
+    "description": "Lacinato kale is tossed with cannellini beans, pecorino, and a red wine vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "greens": "lacinato kale",
+      "toppings": [
+        "cannellini beans",
+        "pecorino"
+      ],
+      "dressing": "red wine vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-SAL205",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-SAL205",
+    "canonicalProductId": null,
+    "name": "Arugula and Pear Salad",
+    "description": "Baby arugula is served with sliced pear, toasted walnuts, and shaved ricotta salata.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "greens": "baby arugula",
+      "toppings": [
+        "pear",
+        "toasted walnuts",
+        "ricotta salata"
+      ],
+      "dressing": "balsamic"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-SAL206",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-SAL206",
+    "canonicalProductId": null,
+    "name": "Classic Panzanella",
+    "description": "Tomatoes, cucumber, and red onion are tossed with toasted bread and basil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "chilled",
+      "toppings": [
+        "tomato",
+        "cucumber",
+        "red onion",
+        "toasted bread",
+        "basil"
+      ],
+      "dressing": "red wine vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-DES207",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-DES207",
+    "canonicalProductId": null,
+    "name": "Panna Cotta with Seasonal Berries",
+    "description": "Vanilla panna cotta is topped with fresh seasonal berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "flavor": "vanilla",
+      "topping": "seasonal berries",
+      "servingSize": "individual"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-DES208",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-DES208",
+    "canonicalProductId": null,
+    "name": "Affogato",
+    "description": "A scoop of vanilla gelato is served with a shot of hot espresso.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "espresso poured tableside",
+      "gelatoFlavor": "vanilla",
+      "servingSize": "individual"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-DES209",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-DES209",
+    "canonicalProductId": null,
+    "name": "Lemon Sorbetto",
+    "description": "House-made lemon sorbetto is served in a chilled dessert bowl.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "flavor": "lemon",
+      "preparation": "frozen",
+      "dietary": "dairy-free"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-CAK210",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-CAK210",
+    "canonicalProductId": null,
+    "name": "Tiramisu",
+    "description": "Espresso-soaked ladyfingers are layered with mascarpone cream and cocoa.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "style": "layered",
+      "flavor": "espresso and cocoa",
+      "servingSize": "individual"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-CAK211",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-CAK211",
+    "canonicalProductId": null,
+    "name": "Olive Oil Citrus Cake",
+    "description": "A moist olive oil cake is finished with orange zest and powdered sugar.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "flavor": "orange",
+      "texture": "moist",
+      "servingSize": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m02:G2-CAK212",
+    "merchantId": "m02",
+    "sourceSkuId": "G2-CAK212",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Torte",
+    "description": "A dense dark chocolate torte is served with whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "flavor": "dark chocolate",
+      "texture": "dense",
+      "servingSize": "slice",
+      "dietary": "gluten-free"
+    },
+    "sourceMetadata": {
+      "merchantName": "Osteria Verde",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-001",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-001",
+    "canonicalProductId": null,
+    "name": "Whipped Ricotta with Warm Honey",
+    "description": "House-made ricotta is served with warm wildflower honey, toasted sourdough, and cracked black pepper.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "house-made ricotta, toasted sourdough"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-002",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-002",
+    "canonicalProductId": null,
+    "name": "Crispy Brussels Sprouts",
+    "description": "Roasted Brussels sprouts are tossed with apple cider glaze, toasted hazelnuts, and pecorino.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "roasted, cider-glazed"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-003",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-003",
+    "canonicalProductId": null,
+    "name": "French Onion Soup",
+    "description": "Slow-cooked onions and beef broth are topped with a toasted baguette and melted Gruyère.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "slow-cooked, oven-finished"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-004",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-004",
+    "canonicalProductId": null,
+    "name": "Little Gem Caesar Salad",
+    "description": "Little gem lettuce is dressed with anchovy Caesar dressing and finished with Parmesan and garlic breadcrumbs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "chilled lettuce, house-made dressing"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-005",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-005",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Citrus Salad",
+    "description": "Roasted red and golden beets are served with orange, whipped goat cheese, and pistachios over arugula.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "roasted beets, chilled greens"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-006",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-006",
+    "canonicalProductId": null,
+    "name": "Warm Farro Salad",
+    "description": "Warm farro is tossed with roasted squash, kale, dried cranberries, and maple-Dijon vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 20,
+      "preparation": "warm grain salad"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-007",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-007",
+    "canonicalProductId": null,
+    "name": "New York Cheesecake",
+    "description": "A slice of dense cream cheese cheesecake is served on a graham cracker crust with fresh berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "baked, chilled",
+      "portion": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-008",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-008",
+    "canonicalProductId": null,
+    "name": "Chocolate Layer Cake",
+    "description": "Three layers of dark chocolate cake are filled and coated with bittersweet chocolate buttercream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "baked layer cake",
+      "portion": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-009",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-009",
+    "canonicalProductId": null,
+    "name": "Carrot Cake with Cream Cheese Frosting",
+    "description": "Spiced carrot cake with toasted walnuts is topped with tangy cream cheese frosting.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "baked layer cake",
+      "portion": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-010",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-010",
+    "canonicalProductId": null,
+    "name": "Warm Apple Crisp",
+    "description": "Cinnamon-baked apples are served beneath an oat crumble with a scoop of vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "baked to order, served warm"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-011",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-011",
+    "canonicalProductId": null,
+    "name": "Vanilla Bean Panna Cotta",
+    "description": "Silky vanilla bean panna cotta is topped with seasonal macerated strawberries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "chilled custard"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m05:G2-012",
+    "merchantId": "m05",
+    "sourceSkuId": "G2-012",
+    "canonicalProductId": null,
+    "name": "Salted Caramel Pot de Crème",
+    "description": "Baked chocolate custard is finished with salted caramel and a spoonful of lightly whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "baked custard, chilled"
+    },
+    "sourceMetadata": {
+      "merchantName": "Soho Comfort Kitchen",
+      "merchantType": "restaurant",
+      "city": "New York",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-101",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-101",
+    "canonicalProductId": null,
+    "name": "Maine Blueberry Crisp",
+    "description": "Warm Maine blueberries are baked beneath an oat crumble and served with vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11.5,
+      "preparation": "baked to order",
+      "ingredients": [
+        "Maine blueberries",
+        "rolled oats",
+        "brown sugar",
+        "vanilla ice cream"
+      ],
+      "serving": "warm"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-102",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-102",
+    "canonicalProductId": null,
+    "name": "Espresso Pot de Crème",
+    "description": "Dark chocolate custard infused with espresso is served chilled with cocoa nibs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "chilled custard",
+      "ingredients": [
+        "dark chocolate",
+        "espresso",
+        "cream",
+        "cocoa nibs"
+      ],
+      "serving": "individual ramekin"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-103",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-103",
+    "canonicalProductId": null,
+    "name": "Meyer Lemon Panna Cotta",
+    "description": "Silky cream panna cotta is topped with Meyer lemon curd and fresh berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10.5,
+      "preparation": "set and chilled",
+      "ingredients": [
+        "cream",
+        "Meyer lemon",
+        "seasonal berries"
+      ],
+      "serving": "individual glass"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-104",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-104",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Torte",
+    "description": "A dense flourless chocolate torte is finished with raspberry coulis and whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked",
+      "ingredients": [
+        "dark chocolate",
+        "eggs",
+        "butter",
+        "raspberry coulis",
+        "whipped cream"
+      ],
+      "dietaryNotes": [
+        "gluten-free"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-105",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-105",
+    "canonicalProductId": null,
+    "name": "Carrot Walnut Layer Cake",
+    "description": "Spiced carrot cake layers are filled with cream cheese frosting and toasted walnuts.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "layered cake",
+      "ingredients": [
+        "carrot",
+        "walnut",
+        "cinnamon",
+        "cream cheese frosting"
+      ],
+      "serving": "one slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-106",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-106",
+    "canonicalProductId": null,
+    "name": "Vanilla Bean Cheesecake",
+    "description": "New York-style cheesecake with a vanilla bean filling is served over a graham cracker crust.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11.5,
+      "preparation": "baked and chilled",
+      "ingredients": [
+        "cream cheese",
+        "vanilla bean",
+        "graham cracker crust"
+      ],
+      "serving": "one slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-107",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-107",
+    "canonicalProductId": null,
+    "name": "Crispy Rhode Island Calamari",
+    "description": "Lightly fried calamari is tossed with cherry peppers and served with lemon aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "lightly fried",
+      "ingredients": [
+        "calamari",
+        "cherry peppers",
+        "lemon aioli"
+      ],
+      "serving": "shareable"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-108",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-108",
+    "canonicalProductId": null,
+    "name": "Lump Crab Cake",
+    "description": "A seared lump crab cake is served with remoulade and shaved fennel.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 21,
+      "preparation": "pan-seared",
+      "ingredients": [
+        "lump crab",
+        "panko",
+        "remoulade",
+        "fennel"
+      ],
+      "serving": "one crab cake"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-109",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-109",
+    "canonicalProductId": null,
+    "name": "Charred Octopus",
+    "description": "Grilled octopus is plated with fingerling potatoes, smoked paprika oil, and parsley.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "grilled",
+      "ingredients": [
+        "octopus",
+        "fingerling potatoes",
+        "smoked paprika oil",
+        "parsley"
+      ],
+      "serving": "shareable"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-110",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-110",
+    "canonicalProductId": null,
+    "name": "New England Lobster Cobb Salad",
+    "description": "Chilled lobster, avocado, egg, and bacon are served over greens with buttermilk dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 29,
+      "preparation": "assembled chilled",
+      "ingredients": [
+        "lobster",
+        "avocado",
+        "egg",
+        "bacon",
+        "mixed greens",
+        "buttermilk dressing"
+      ],
+      "serving": "entrée salad"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-111",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-111",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Goat Cheese Salad",
+    "description": "Roasted beets and whipped goat cheese are served with arugula, orange, and toasted pistachios.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "assembled",
+      "ingredients": [
+        "roasted beets",
+        "goat cheese",
+        "arugula",
+        "orange",
+        "pistachios"
+      ],
+      "serving": "side or starter"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m04:G2-112",
+    "merchantId": "m04",
+    "sourceSkuId": "G2-112",
+    "canonicalProductId": null,
+    "name": "Grilled Salmon Caesar Salad",
+    "description": "Grilled salmon is served over romaine with Parmesan, croutons, and house Caesar dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 25,
+      "preparation": "salmon grilled to order",
+      "ingredients": [
+        "Atlantic salmon",
+        "romaine",
+        "Parmesan",
+        "croutons",
+        "Caesar dressing"
+      ],
+      "serving": "entrée salad"
+    },
+    "sourceMetadata": {
+      "merchantName": "Tidal Grill & Raw Bar",
+      "merchantType": "restaurant",
+      "city": "Boston",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-101",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-101",
+    "canonicalProductId": null,
+    "name": "Central Park Highlights Walking Tour",
+    "description": "A guided 90-minute walk visits Bethesda Terrace, the Mall, and Strawberry Fields.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 38,
+      "city": "New York",
+      "durationMinutes": 90,
+      "groupSizeMax": 15,
+      "meetingPoint": "59th Street entrance"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-102",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-102",
+    "canonicalProductId": null,
+    "name": "Brooklyn Bridge and DUMBO Walking Tour",
+    "description": "A local guide leads a two-hour walk across the Brooklyn Bridge and through DUMBO.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 45,
+      "city": "New York",
+      "durationMinutes": 120,
+      "groupSizeMax": 12,
+      "meetingPoint": "City Hall Park"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-103",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-103",
+    "canonicalProductId": null,
+    "name": "Lower Manhattan Food Tasting Tour",
+    "description": "Sample New York specialties at four independent eateries in Lower Manhattan.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 89,
+      "city": "New York",
+      "durationMinutes": 180,
+      "tastingsIncluded": 4,
+      "meetingPoint": "Chinatown",
+      "dietaryOptions": "vegetarian by request"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-104",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-104",
+    "canonicalProductId": null,
+    "name": "Arthur Avenue Italian Food Tour",
+    "description": "Visit neighborhood bakeries, delis, and cafés on a guided tasting tour of the Bronx's Arthur Avenue.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 96,
+      "city": "New York",
+      "durationMinutes": 210,
+      "tastingsIncluded": 5,
+      "meetingPoint": "Arthur Avenue Retail Market"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-105",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-105",
+    "canonicalProductId": null,
+    "name": "Tenement Museum Neighborhood Tour",
+    "description": "Explore immigrant history on a guided walk through the Lower East Side with a museum educator.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 42,
+      "city": "New York",
+      "durationMinutes": 100,
+      "groupSizeMax": 18,
+      "meetingPoint": "Tenement Museum entrance"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-106",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-106",
+    "canonicalProductId": null,
+    "name": "Harlem Gospel and Heritage Excursion",
+    "description": "A guided half-day excursion introduces Harlem landmarks and includes a visit to a historic church.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 78,
+      "city": "New York",
+      "durationMinutes": 240,
+      "transportation": "coach",
+      "departurePoint": "Midtown Manhattan"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-107",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-107",
+    "canonicalProductId": null,
+    "name": "Museum of the City of New York Admission",
+    "description": "Timed-entry admission provides access to the museum's New York history and culture exhibitions.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 20,
+      "city": "New York",
+      "venue": "Museum of the City of New York",
+      "admissionType": "timed entry",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-108",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-108",
+    "canonicalProductId": null,
+    "name": "Intrepid Sea, Air & Space Museum Entry",
+    "description": "General admission includes access to the aircraft carrier, space shuttle pavilion, and submarine exhibits.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 36,
+      "city": "New York",
+      "venue": "Intrepid Sea, Air & Space Museum",
+      "admissionType": "general admission",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-109",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-109",
+    "canonicalProductId": null,
+    "name": "The Met Fifth Avenue General Admission",
+    "description": "Admission grants access to the Metropolitan Museum of Art's galleries and collection exhibitions.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 30,
+      "city": "New York",
+      "venue": "The Metropolitan Museum of Art",
+      "admissionType": "general admission",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-110",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-110",
+    "canonicalProductId": null,
+    "name": "Whitney Museum Day Ticket",
+    "description": "A day ticket provides entry to the Whitney's American art collection and current exhibitions.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 30,
+      "city": "New York",
+      "venue": "Whitney Museum of American Art",
+      "admissionType": "day ticket",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-111",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-111",
+    "canonicalProductId": null,
+    "name": "Fraunces Tavern Museum Admission",
+    "description": "Explore exhibits on colonial and Revolutionary-era New York at this historic downtown museum.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "city": "New York",
+      "venue": "Fraunces Tavern Museum",
+      "admissionType": "museum entry",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m15:G2-112",
+    "merchantId": "m15",
+    "sourceSkuId": "G2-112",
+    "canonicalProductId": null,
+    "name": "New York Historical Society Museum Ticket",
+    "description": "Museum admission includes access to exhibitions on New York history and the nation's past.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 24,
+      "city": "New York",
+      "venue": "New York Historical Society",
+      "admissionType": "general admission",
+      "ticketFormat": "mobile"
+    },
+    "sourceMetadata": {
+      "merchantName": "Marquee Stage Tickets",
+      "merchantType": "ticket_vendor",
+      "city": "New York",
+      "posCategory": "TICKETS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN01",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN01",
+    "canonicalProductId": null,
+    "name": "Blue Note Greenwich Village Club History Tour",
+    "description": "A guided walk through the club's musical history and Greenwich Village jazz landmarks.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 32,
+      "durationMinutes": 90,
+      "city": "New York",
+      "neighborhood": "Greenwich Village",
+      "language": "English",
+      "groupSizeMax": 15
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN02",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN02",
+    "canonicalProductId": null,
+    "name": "Lower Manhattan Underground History Walk",
+    "description": "A guide-led walk explores historic streets and underground infrastructure in Lower Manhattan.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 29,
+      "durationMinutes": 120,
+      "city": "New York",
+      "neighborhood": "Financial District",
+      "language": "English",
+      "groupSizeMax": 18
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN03",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN03",
+    "canonicalProductId": null,
+    "name": "East Village Jazz and Deli Food Walk",
+    "description": "This neighborhood food tour pairs classic deli tastings with stories of East Village jazz venues.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 78,
+      "durationMinutes": 180,
+      "city": "New York",
+      "neighborhood": "East Village",
+      "tastingsIncluded": 5,
+      "language": "English"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN04",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN04",
+    "canonicalProductId": null,
+    "name": "Greenwich Village Supper and Jazz Tasting Tour",
+    "description": "Guests sample small plates at local eateries while learning about the area's jazz history.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 96,
+      "durationMinutes": 210,
+      "city": "New York",
+      "neighborhood": "Greenwich Village",
+      "tastingsIncluded": 6,
+      "beveragesIncluded": false
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN05",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN05",
+    "canonicalProductId": null,
+    "name": "Harlem Gospel and Soul Food Tasting Tour",
+    "description": "A guided Harlem neighborhood tour includes tastings of traditional soul food specialties.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 89,
+      "durationMinutes": 210,
+      "city": "New York",
+      "neighborhood": "Harlem",
+      "tastingsIncluded": 4,
+      "language": "English"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN06",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN06",
+    "canonicalProductId": null,
+    "name": "Tenement Museum Guided Building Tour",
+    "description": "A timed ticket provides admission to a guided tour of preserved Lower East Side tenement apartments.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 35,
+      "durationMinutes": 75,
+      "city": "New York",
+      "venue": "Tenement Museum",
+      "ticketType": "guided admission",
+      "language": "English"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "MUSEUM",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN07",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN07",
+    "canonicalProductId": null,
+    "name": "New York Historical Society General Admission",
+    "description": "A general admission ticket grants access to the museum's exhibitions on New York and United States history.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 24,
+      "city": "New York",
+      "venue": "New-York Historical Society",
+      "ticketType": "general admission",
+      "validity": "single day"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "MUSEUM",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN08",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN08",
+    "canonicalProductId": null,
+    "name": "Merchant's House Museum Guided Visit",
+    "description": "This ticket includes a guided visit to the preserved nineteenth-century Merchant's House in Manhattan.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 20,
+      "durationMinutes": 60,
+      "city": "New York",
+      "venue": "Merchant's House Museum",
+      "ticketType": "guided admission"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "MUSEUM",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN09",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN09",
+    "canonicalProductId": null,
+    "name": "Museum of Modern Art General Admission",
+    "description": "A single-day ticket provides access to MoMA's collection galleries and current exhibitions.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 30,
+      "city": "New York",
+      "venue": "Museum of Modern Art",
+      "ticketType": "general admission",
+      "validity": "single day"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "MUSEUM",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN10",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN10",
+    "canonicalProductId": null,
+    "name": "Whitney Museum of American Art Admission",
+    "description": "A general admission ticket provides access to the Whitney's American art collection and exhibitions.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 30,
+      "city": "New York",
+      "venue": "Whitney Museum of American Art",
+      "ticketType": "general admission",
+      "validity": "single day"
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "MUSEUM",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN11",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN11",
+    "canonicalProductId": null,
+    "name": "Street Art of the Lower East Side Walking Tour",
+    "description": "A local guide leads a walk viewing public murals and street art across the Lower East Side.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 34,
+      "durationMinutes": 105,
+      "city": "New York",
+      "neighborhood": "Lower East Side",
+      "language": "English",
+      "groupSizeMax": 12
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m16:G2-BN12",
+    "merchantId": "m16",
+    "sourceSkuId": "G2-BN12",
+    "canonicalProductId": null,
+    "name": "Historic Greenwich Village Architecture Tour",
+    "description": "This guided neighborhood walk highlights notable townhouses, courtyards, and architectural landmarks.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 38,
+      "durationMinutes": 120,
+      "city": "New York",
+      "neighborhood": "Greenwich Village",
+      "language": "English",
+      "groupSizeMax": 16
+    },
+    "sourceMetadata": {
+      "merchantName": "Blue Note & Underground Box Office",
+      "merchantType": "live_venue",
+      "city": "New York",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-AP01",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-AP01",
+    "canonicalProductId": null,
+    "name": "Dungeness Crab Cakes",
+    "description": "Two pan-seared Dungeness crab cakes are served with lemon aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18.5,
+      "preparation": "pan-seared",
+      "protein": "Dungeness crab",
+      "portionCount": 2
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "APP",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-AP02",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-AP02",
+    "canonicalProductId": null,
+    "name": "Smoked Salmon Crostini",
+    "description": "House-smoked salmon and dill cream are served on toasted baguette slices.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "smoked and toasted",
+      "protein": "salmon",
+      "portionCount": 4
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "APP",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-AP03",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-AP03",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly breaded calamari is fried and served with marinara sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "fried",
+      "protein": "squid",
+      "sauce": "marinara"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "APP",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-AP04",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-AP04",
+    "canonicalProductId": null,
+    "name": "Geoduck Sashimi",
+    "description": "Thinly sliced Pacific geoduck is served chilled with ponzu and grated daikon.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "preparation": "raw and chilled",
+      "protein": "geoduck",
+      "sauce": "ponzu"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "APP",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-AP05",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-AP05",
+    "canonicalProductId": null,
+    "name": "Garlic Butter Manila Clams",
+    "description": "Manila clams are steamed with garlic butter and white wine.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "steamed",
+      "protein": "Manila clams",
+      "sauce": "garlic butter and white wine"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "APP",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-SA01",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-SA01",
+    "canonicalProductId": null,
+    "name": "Cedar-Planked Salmon Salad",
+    "description": "Mixed greens are topped with cedar-planked salmon, cucumber, and citrus vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 24,
+      "preparation": "grilled salmon",
+      "protein": "salmon",
+      "greens": "mixed greens",
+      "dressing": "citrus vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-SA02",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-SA02",
+    "canonicalProductId": null,
+    "name": "Prawn Louie Salad",
+    "description": "Chilled prawns, romaine, egg, and tomato are served with house Louie dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 23,
+      "preparation": "chilled",
+      "protein": "prawns",
+      "greens": "romaine",
+      "dressing": "Louie"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-SA03",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-SA03",
+    "canonicalProductId": null,
+    "name": "Local Beet and Goat Cheese Salad",
+    "description": "Roasted beets and chèvre are served over arugula with toasted hazelnuts.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17.5,
+      "preparation": "roasted beets",
+      "greens": "arugula",
+      "cheese": "goat cheese",
+      "nuts": "hazelnuts"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-SA04",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-SA04",
+    "canonicalProductId": null,
+    "name": "Alaskan Halibut Niçoise Salad",
+    "description": "Seared Alaskan halibut is served with green beans, potatoes, olives, and mixed greens.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 26,
+      "preparation": "seared",
+      "protein": "Alaskan halibut",
+      "greens": "mixed greens",
+      "style": "Niçoise"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-DE01",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-DE01",
+    "canonicalProductId": null,
+    "name": "Marionberry Cheesecake",
+    "description": "Creamy cheesecake is topped with a tart Pacific Northwest marionberry sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "chilled",
+      "flavor": "marionberry",
+      "serving": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-CA01",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-CA01",
+    "canonicalProductId": null,
+    "name": "Lemon Olive Oil Cake",
+    "description": "A moist lemon olive oil cake is served with whipped cream and seasonal berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "baked",
+      "flavor": "lemon",
+      "serving": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m21:G2-CA02",
+    "merchantId": "m21",
+    "sourceSkuId": "G2-CA02",
+    "canonicalProductId": null,
+    "name": "Chocolate Espresso Torte",
+    "description": "A dense chocolate torte is finished with espresso ganache and cocoa powder.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked",
+      "flavor": "chocolate espresso",
+      "serving": "slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pike Market Seafood House",
+      "merchantType": "restaurant",
+      "city": "Seattle",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-APP01",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-APP01",
+    "canonicalProductId": null,
+    "name": "Lakefront Oyster Half Dozen",
+    "description": "Six chilled East Coast oysters are served on crushed ice with lemon and mignonette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "raw, chilled",
+      "packCount": 6,
+      "packaging": "platter"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-APP02",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-APP02",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly breaded calamari is fried until crisp and served with marinara and lemon.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "fried",
+      "packaging": "dine-in plate"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-APP03",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-APP03",
+    "canonicalProductId": null,
+    "name": "Crab Cake with Remoulade",
+    "description": "A pan-seared lump crab cake comes with house remoulade and shaved fennel.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 21,
+      "preparation": "pan-seared",
+      "packaging": "dine-in plate"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-APP04",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-APP04",
+    "canonicalProductId": null,
+    "name": "Charred Shishito Peppers",
+    "description": "Blistered shishito peppers are finished with flaky salt and lemon aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "charred",
+      "packaging": "dine-in bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-APP05",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-APP05",
+    "canonicalProductId": null,
+    "name": "Smoked Whitefish Dip",
+    "description": "House-smoked Great Lakes whitefish is blended with cream cheese and served with rye crisps.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "smoked, chilled",
+      "packaging": "dine-in bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-SAL01",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-SAL01",
+    "canonicalProductId": null,
+    "name": "Classic Wedge Salad",
+    "description": "Iceberg lettuce is topped with blue cheese dressing, bacon, tomato, and chives.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "chilled",
+      "packaging": "dine-in plate"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-SAL02",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-SAL02",
+    "canonicalProductId": null,
+    "name": "Lakefront Caesar Salad",
+    "description": "Romaine hearts are tossed with Caesar dressing, Parmesan, and house croutons.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "tossed to order",
+      "packaging": "dine-in bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-SAL03",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-SAL03",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Goat Cheese Salad",
+    "description": "Roasted beets are served with goat cheese, arugula, candied walnuts, and citrus vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "chilled",
+      "packaging": "dine-in plate"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-SAL04",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-SAL04",
+    "canonicalProductId": null,
+    "name": "Grilled Shrimp Chopped Salad",
+    "description": "Grilled shrimp are served over chopped romaine with avocado, corn, tomato, and lime dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "preparation": "grilled shrimp, chilled salad",
+      "packaging": "dine-in bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-DES01",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-DES01",
+    "canonicalProductId": null,
+    "name": "Key Lime Pie",
+    "description": "A slice of tart key lime custard pie is served with whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "chilled",
+      "packaging": "dine-in plate"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-CAK01",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-CAK01",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Cake",
+    "description": "Dense flourless chocolate cake is served with raspberry coulis.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked, chilled",
+      "packaging": "single slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m18:G2-DES02",
+    "merchantId": "m18",
+    "sourceSkuId": "G2-DES02",
+    "canonicalProductId": null,
+    "name": "Seasonal Fruit Crisp",
+    "description": "Warm seasonal fruit is baked beneath an oat crumble and served with vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "baked to order",
+      "packaging": "dine-in bowl"
+    },
+    "sourceMetadata": {
+      "merchantName": "Lakefront Oyster & Grill",
+      "merchantType": "restaurant",
+      "city": "Chicago",
+      "posCategory": "RESTAURANT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-APP101",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-APP101",
+    "canonicalProductId": null,
+    "name": "Wood-Fired Shishito Peppers",
+    "description": "Blistered shishito peppers are served with lemon and toasted sesame salt.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "wood-fired",
+      "servingSize": "6 oz",
+      "dietary": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-APP102",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-APP102",
+    "canonicalProductId": null,
+    "name": "Roasted Beet Hummus",
+    "description": "House-made chickpea hummus is topped with roasted beets, herbs, and olive oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "served chilled",
+      "servingSize": "8 oz",
+      "dietary": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-APP103",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-APP103",
+    "canonicalProductId": null,
+    "name": "Dungeness Crab Toast",
+    "description": "Local Dungeness crab salad is served on grilled sourdough with celery and chives.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "preparation": "grilled sourdough",
+      "servingSize": "2 pieces",
+      "dietary": [
+        "contains shellfish",
+        "contains wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-APP104",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-APP104",
+    "canonicalProductId": null,
+    "name": "Crispy Cauliflower with Green Tahini",
+    "description": "Crisp roasted cauliflower florets are dressed with green tahini and pickled shallots.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "roasted",
+      "servingSize": "8 oz",
+      "dietary": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-SAL201",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-SAL201",
+    "canonicalProductId": null,
+    "name": "Little Gem Caesar",
+    "description": "Little gem lettuce is tossed with house Caesar dressing, sourdough croutons, and aged parmesan.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "tossed to order",
+      "servingSize": "10 oz",
+      "dietary": [
+        "vegetarian",
+        "contains dairy",
+        "contains wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-SAL202",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-SAL202",
+    "canonicalProductId": null,
+    "name": "Farro and Roasted Squash Salad",
+    "description": "Pearled farro and roasted delicata squash are served with arugula, pumpkin seeds, and cider vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "served room temperature",
+      "servingSize": "12 oz",
+      "dietary": [
+        "vegetarian",
+        "contains wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-SAL203",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-SAL203",
+    "canonicalProductId": null,
+    "name": "Citrus Fennel Salad",
+    "description": "Sliced fennel and seasonal citrus are finished with mint, toasted almonds, and olive oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "served chilled",
+      "servingSize": "9 oz",
+      "dietary": [
+        "vegetarian",
+        "vegan",
+        "contains tree nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-SAL204",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-SAL204",
+    "canonicalProductId": null,
+    "name": "Grilled Chicken Market Greens",
+    "description": "Grilled chicken breast is served over mixed market greens with avocado and lemon vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "preparation": "grilled chicken",
+      "servingSize": "13 oz",
+      "dietary": [
+        "gluten-free"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-CAK301",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-CAK301",
+    "canonicalProductId": null,
+    "name": "Olive Oil Citrus Cake",
+    "description": "A tender olive oil cake is flavored with orange zest and served with whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "baked in-house",
+      "servingSize": "1 slice",
+      "dietary": [
+        "vegetarian",
+        "contains wheat",
+        "contains dairy"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-CAK302",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-CAK302",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Torte",
+    "description": "Dense dark chocolate torte is baked without flour and finished with cocoa powder.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "baked in-house",
+      "servingSize": "1 slice",
+      "dietary": [
+        "gluten-free",
+        "contains dairy",
+        "contains eggs"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-DES401",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-DES401",
+    "canonicalProductId": null,
+    "name": "Meyer Lemon Panna Cotta",
+    "description": "Creamy panna cotta is topped with Meyer lemon curd and fresh berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "served chilled",
+      "servingSize": "5 oz",
+      "dietary": [
+        "vegetarian",
+        "contains dairy"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m19:G2-DES402",
+    "merchantId": "m19",
+    "sourceSkuId": "G2-DES402",
+    "canonicalProductId": null,
+    "name": "Brown Butter Apple Crisp",
+    "description": "Warm baked apples are topped with brown butter oat crumble and vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "served warm",
+      "servingSize": "8 oz",
+      "dietary": [
+        "vegetarian",
+        "contains dairy",
+        "contains wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Mission Hearth Kitchen",
+      "merchantType": "restaurant",
+      "city": "San Francisco",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-101",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-101",
+    "canonicalProductId": null,
+    "name": "Key Lime Tart",
+    "description": "A crisp pastry shell filled with tart Key lime custard and topped with toasted meringue.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "Baked tart with toasted meringue",
+      "origin": "Florida Key lime"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-102",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-102",
+    "canonicalProductId": null,
+    "name": "Guava Pastelito Cheesecake",
+    "description": "Cream cheese cheesecake layered with guava paste and served on a Maria cookie crust.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "Baked cheesecake",
+      "flavor": "Guava",
+      "crust": "Maria cookie"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-103",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-103",
+    "canonicalProductId": null,
+    "name": "Coconut Flan",
+    "description": "Silky baked coconut custard finished with caramel sauce and toasted coconut.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "Chilled baked custard",
+      "flavor": "Coconut"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-104",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-104",
+    "canonicalProductId": null,
+    "name": "Stone Crab Croquetas",
+    "description": "Golden breaded croquetas filled with stone crab and served with citrus aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "packCount": 4,
+      "preparation": "Breaded and fried",
+      "sauce": "Citrus aioli"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-105",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-105",
+    "canonicalProductId": null,
+    "name": "Florida Tomato and Burrata Salad",
+    "description": "Heirloom tomatoes and creamy burrata are dressed with basil oil and aged balsamic.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "Chilled",
+      "cheese": "Burrata",
+      "dressing": "Basil oil and aged balsamic"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-106",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-106",
+    "canonicalProductId": null,
+    "name": "Chocolate Tres Leches Cake",
+    "description": "Chocolate sponge cake soaked in three milks and topped with whipped cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "Soaked sponge cake",
+      "flavor": "Chocolate",
+      "topping": "Whipped cream"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-107",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-107",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly fried calamari rings are served with tomato sofrito and lemon.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "Lightly fried",
+      "sauce": "Tomato sofrito"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-108",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-108",
+    "canonicalProductId": null,
+    "name": "Grilled Peach and Arugula Salad",
+    "description": "Grilled Florida peaches, arugula, toasted pecans, and goat cheese are tossed with honey vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "Grilled peaches, fresh greens",
+      "cheese": "Goat cheese",
+      "dressing": "Honey vinaigrette"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-109",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-109",
+    "canonicalProductId": null,
+    "name": "Passion Fruit Mousse",
+    "description": "A chilled passion fruit mousse is finished with fresh berries and crisp cookie crumble.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "Chilled mousse",
+      "flavor": "Passion fruit"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-110",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-110",
+    "canonicalProductId": null,
+    "name": "Roasted Sweet Plantains with Queso",
+    "description": "Ripe sweet plantains are roasted and topped with crumbled queso fresco.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "Oven-roasted",
+      "topping": "Queso fresco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m23:G2-111",
+    "merchantId": "m23",
+    "sourceSkuId": "G2-111",
+    "canonicalProductId": null,
+    "name": "Mango Coconut Layer Cake",
+    "description": "Vanilla sponge layers are filled with mango cream and finished with coconut frosting.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "Layer cake",
+      "flavor": "Mango and coconut",
+      "topping": "Coconut frosting"
+    },
+    "sourceMetadata": {
+      "merchantName": "Biscayne Coastal Kitchen",
+      "merchantType": "restaurant",
+      "city": "Miami",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-APP101",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-APP101",
+    "canonicalProductId": null,
+    "name": "Green Chile Queso and Tortilla Chips",
+    "description": "Roasted green chile queso is served warm with house-fried corn tortilla chips.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "warm queso, house-fried chips",
+      "spiceLevel": "mild",
+      "portion": "shareable"
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-APP102",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-APP102",
+    "canonicalProductId": null,
+    "name": "Crispy Brussels Sprouts",
+    "description": "Brussels sprouts are roasted until crisp and tossed with honey, lemon, and toasted pepitas.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "roasted",
+      "dietaryNotes": [
+        "vegetarian"
+      ],
+      "portion": "shareable"
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-APP103",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-APP103",
+    "canonicalProductId": null,
+    "name": "Bison Sliders",
+    "description": "Three grilled Colorado bison patties are served on toasted rolls with cheddar and pickled onions.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "meat": "Colorado bison",
+      "packCount": 3,
+      "preparation": "grilled",
+      "portion": "three sliders"
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-APP104",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-APP104",
+    "canonicalProductId": null,
+    "name": "Smoked Trout Dip",
+    "description": "House-smoked trout is blended with cream cheese and herbs and served with rye crisps.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "house-smoked, chilled",
+      "servingStyle": "dip with rye crisps",
+      "allergens": [
+        "fish",
+        "dairy",
+        "gluten"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-APP105",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-APP105",
+    "canonicalProductId": null,
+    "name": "Green Chile Chicken Nachos",
+    "description": "Corn tortilla chips are topped with grilled chicken, green chile, black beans, and Monterey Jack.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "assembled and baked",
+      "protein": "grilled chicken",
+      "toppings": [
+        "green chile",
+        "black beans",
+        "Monterey Jack"
+      ],
+      "portion": "shareable"
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-SAL201",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-SAL201",
+    "canonicalProductId": null,
+    "name": "Colorado Cobb Salad",
+    "description": "Romaine is topped with grilled chicken, bacon, egg, avocado, tomato, and blue cheese dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "greens": "romaine",
+      "protein": "grilled chicken",
+      "dressing": "blue cheese",
+      "allergens": [
+        "egg",
+        "dairy"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-SAL202",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-SAL202",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Goat Cheese Salad",
+    "description": "Roasted beets and whipped goat cheese are served over arugula with candied walnuts and citrus vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "greens": "arugula",
+      "cheese": "goat cheese",
+      "dressing": "citrus vinaigrette",
+      "allergens": [
+        "dairy",
+        "tree nuts"
+      ],
+      "dietaryNotes": [
+        "vegetarian"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-SAL203",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-SAL203",
+    "canonicalProductId": null,
+    "name": "Southwest Quinoa Salad",
+    "description": "Quinoa, black beans, corn, and avocado are tossed with cilantro-lime dressing over mixed greens.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "greens": "mixed greens",
+      "base": "quinoa",
+      "dressing": "cilantro-lime",
+      "dietaryNotes": [
+        "vegan"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-CAK301",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-CAK301",
+    "canonicalProductId": null,
+    "name": "Warm Chocolate Stout Cake",
+    "description": "A warm chocolate cake is served with vanilla bean ice cream and chocolate sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "baked, served warm",
+      "servingStyle": "with vanilla bean ice cream",
+      "allergens": [
+        "gluten",
+        "dairy",
+        "egg"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-DES401",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-DES401",
+    "canonicalProductId": null,
+    "name": "Colorado Peach Cobbler",
+    "description": "Baked Colorado peaches are topped with a biscuit crust and served with cinnamon ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "baked",
+      "fruit": "Colorado peaches",
+      "servingStyle": "with cinnamon ice cream",
+      "allergens": [
+        "gluten",
+        "dairy"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m24:G2-DES402",
+    "merchantId": "m24",
+    "sourceSkuId": "G2-DES402",
+    "canonicalProductId": null,
+    "name": "Salted Caramel Pudding",
+    "description": "House-made vanilla pudding is finished with salted caramel and crisp toffee pieces.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 8,
+      "preparation": "house-made, chilled",
+      "topping": "salted caramel and toffee",
+      "allergens": [
+        "dairy",
+        "egg",
+        "gluten"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "RiNo Brewhouse & Kitchen",
+      "merchantType": "restaurant_bar",
+      "city": "Denver",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-APP101",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-APP101",
+    "canonicalProductId": null,
+    "name": "Burrata with Charred Sourdough",
+    "description": "Fresh burrata is served with grilled sourdough, heirloom tomatoes, and basil oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "served chilled with grilled bread",
+      "cheese": "burrata",
+      "bread": "sourdough",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-APP102",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-APP102",
+    "canonicalProductId": null,
+    "name": "Crispy Calamari",
+    "description": "Lightly fried calamari comes with lemon and house-made marinara.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 17,
+      "preparation": "fried to order",
+      "seafood": "squid",
+      "sauce": "marinara",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-APP103",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-APP103",
+    "canonicalProductId": null,
+    "name": "Wild Mushroom Arancini",
+    "description": "Risotto balls filled with wild mushrooms and fontina are served with roasted garlic aioli.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "fried",
+      "filling": "wild mushrooms and fontina",
+      "pieceCount": 4,
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-APP104",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-APP104",
+    "canonicalProductId": null,
+    "name": "Rosemary Focaccia",
+    "description": "House-baked focaccia is finished with rosemary, sea salt, and extra-virgin olive oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "baked in house",
+      "breadType": "focaccia",
+      "servingSize": "shareable",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-SAL201",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-SAL201",
+    "canonicalProductId": null,
+    "name": "Pear and Gorgonzola Salad",
+    "description": "Sliced pears, gorgonzola, toasted walnuts, and greens are tossed in a balsamic vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "greens": "mixed greens",
+      "cheese": "gorgonzola",
+      "allergens": [
+        "walnuts",
+        "dairy"
+      ],
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-SAL202",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-SAL202",
+    "canonicalProductId": null,
+    "name": "Tuscan White Bean Salad",
+    "description": "Cannellini beans, roasted red peppers, parsley, and red onion are dressed with lemon and olive oil.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 13,
+      "preparation": "served chilled",
+      "beans": "cannellini",
+      "dressing": "lemon olive oil",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-SAL203",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-SAL203",
+    "canonicalProductId": null,
+    "name": "Grilled Chicken Caesar Salad",
+    "description": "Romaine lettuce and grilled chicken are tossed with Caesar dressing, parmesan, and croutons.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "protein": "grilled chicken",
+      "cheese": "parmesan",
+      "dressing": "Caesar",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-DS301",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-DS301",
+    "canonicalProductId": null,
+    "name": "Pistachio Panna Cotta",
+    "description": "Silky panna cotta is topped with toasted pistachios and a seasonal berry compote.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "chilled",
+      "flavor": "pistachio",
+      "topping": "berry compote",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-DS302",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-DS302",
+    "canonicalProductId": null,
+    "name": "Lemon Olive Oil Cake Slice",
+    "description": "A moist lemon olive oil cake slice is served with lightly sweetened mascarpone.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "servingSize": "single slice",
+      "flavor": "lemon",
+      "topping": "mascarpone",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-DS303",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-DS303",
+    "canonicalProductId": null,
+    "name": "Affogato",
+    "description": "A scoop of vanilla gelato is topped with a freshly pulled shot of espresso.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "assembled to order",
+      "gelatoFlavor": "vanilla",
+      "coffee": "espresso",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-CA401",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-CA401",
+    "canonicalProductId": null,
+    "name": "Flourless Chocolate Torte",
+    "description": "A dense flourless chocolate torte is finished with cocoa and fresh raspberries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "servingSize": "single slice",
+      "cakeStyle": "flourless torte",
+      "flavor": "dark chocolate",
+      "allergens": [
+        "eggs"
+      ],
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m22:G2-CA402",
+    "merchantId": "m22",
+    "sourceSkuId": "G2-CA402",
+    "canonicalProductId": null,
+    "name": "Ricotta Cheesecake",
+    "description": "Baked ricotta cheesecake with a shortbread crust is served with orange zest.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "servingSize": "single slice",
+      "cakeStyle": "ricotta cheesecake",
+      "crust": "shortbread",
+      "garnish": "orange zest",
+      "city": "Portland"
+    },
+    "sourceMetadata": {
+      "merchantName": "Pearl District Trattoria",
+      "merchantType": "restaurant",
+      "city": "Portland",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-APP101",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-APP101",
+    "canonicalProductId": null,
+    "name": "Green Chile Queso and Tortilla Chips",
+    "description": "Warm queso with roasted green chile is served with house-fried corn tortilla chips.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "warm dip",
+      "ingredients": [
+        "cheddar",
+        "Monterey Jack",
+        "roasted green chile",
+        "corn tortilla chips"
+      ],
+      "dietaryNotes": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "milk"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-APP102",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-APP102",
+    "canonicalProductId": null,
+    "name": "Buttermilk Fried Pickle Chips",
+    "description": "Dill pickle chips are buttermilk-battered, fried crisp, and served with ranch dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "deep fried",
+      "ingredients": [
+        "dill pickles",
+        "buttermilk batter",
+        "ranch dressing"
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "egg"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-APP103",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-APP103",
+    "canonicalProductId": null,
+    "name": "Smoked Brisket Sliders",
+    "description": "Three mini buns hold smoked brisket with pickled red onion and barbecue sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 16,
+      "preparation": "smoked brisket, assembled to order",
+      "packCount": 3,
+      "ingredients": [
+        "beef brisket",
+        "mini buns",
+        "pickled red onion",
+        "barbecue sauce"
+      ],
+      "allergens": [
+        "wheat"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "APPETIZER",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "appetizers"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-SAL201",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-SAL201",
+    "canonicalProductId": null,
+    "name": "Hill Country Chicken Salad",
+    "description": "Grilled chicken, mixed greens, pecans, apple, and goat cheese are served with cider vinaigrette.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 18,
+      "preparation": "grilled chicken over greens",
+      "ingredients": [
+        "chicken breast",
+        "mixed greens",
+        "apple",
+        "pecans",
+        "goat cheese",
+        "cider vinaigrette"
+      ],
+      "allergens": [
+        "tree nuts",
+        "milk"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-SAL202",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-SAL202",
+    "canonicalProductId": null,
+    "name": "Roasted Beet and Citrus Salad",
+    "description": "Roasted beets and orange segments are tossed with arugula, toasted pistachios, and lemon dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "preparation": "served chilled",
+      "ingredients": [
+        "roasted beets",
+        "orange",
+        "arugula",
+        "pistachios",
+        "lemon dressing"
+      ],
+      "dietaryNotes": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "allergens": [
+        "tree nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-SAL203",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-SAL203",
+    "canonicalProductId": null,
+    "name": "Southwest Chopped Salad",
+    "description": "Romaine, black beans, corn, avocado, and tomato are served with cilantro-lime dressing.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14,
+      "preparation": "chopped and served chilled",
+      "ingredients": [
+        "romaine",
+        "black beans",
+        "corn",
+        "avocado",
+        "tomato",
+        "cilantro-lime dressing"
+      ],
+      "dietaryNotes": [
+        "vegan"
+      ],
+      "allergens": []
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "SALAD",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "salads"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-DES301",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-DES301",
+    "canonicalProductId": null,
+    "name": "Bourbon Pecan Bread Pudding",
+    "description": "Brioche bread pudding is baked with pecans and served warm with bourbon caramel sauce.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "baked, served warm",
+      "ingredients": [
+        "brioche",
+        "pecans",
+        "bourbon caramel sauce"
+      ],
+      "allergens": [
+        "wheat",
+        "egg",
+        "milk",
+        "tree nuts"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-DES302",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-DES302",
+    "canonicalProductId": null,
+    "name": "Meyer Lemon Posset",
+    "description": "Chilled cream set with Meyer lemon is topped with fresh berries.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 9,
+      "preparation": "chilled",
+      "ingredients": [
+        "cream",
+        "Meyer lemon",
+        "berries"
+      ],
+      "allergens": [
+        "milk"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-DES303",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-DES303",
+    "canonicalProductId": null,
+    "name": "Texas Peach Cobbler",
+    "description": "Baked Texas peaches are topped with a biscuit crust and served with vanilla ice cream.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "baked, served warm",
+      "ingredients": [
+        "Texas peaches",
+        "biscuit crust",
+        "vanilla ice cream"
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ]
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "DESSERT",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "desserts"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-CAK401",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-CAK401",
+    "canonicalProductId": null,
+    "name": "Chocolate Stout Layer Cake",
+    "description": "Dark chocolate cake is layered with stout-infused frosting and finished with cocoa nibs.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 12,
+      "preparation": "layer cake, served by the slice",
+      "ingredients": [
+        "cocoa",
+        "stout",
+        "buttercream frosting",
+        "cocoa nibs"
+      ],
+      "allergens": [
+        "wheat",
+        "egg",
+        "milk"
+      ],
+      "servingSize": "1 slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-CAK402",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-CAK402",
+    "canonicalProductId": null,
+    "name": "Carrot Cake with Cream Cheese Frosting",
+    "description": "Spiced carrot cake with walnuts is finished with cream cheese frosting.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 11,
+      "preparation": "layer cake, served by the slice",
+      "ingredients": [
+        "carrot",
+        "walnuts",
+        "cinnamon",
+        "cream cheese frosting"
+      ],
+      "allergens": [
+        "wheat",
+        "egg",
+        "milk",
+        "tree nuts"
+      ],
+      "servingSize": "1 slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m20:G2-CAK403",
+    "merchantId": "m20",
+    "sourceSkuId": "G2-CAK403",
+    "canonicalProductId": null,
+    "name": "Vanilla Bean Tres Leches Cake",
+    "description": "Vanilla sponge cake soaked in three milks is topped with whipped cream and cinnamon.",
+    "imageLinks": [
+      "/assets/house-special-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 10,
+      "preparation": "chilled cake, served by the slice",
+      "ingredients": [
+        "vanilla sponge",
+        "evaporated milk",
+        "condensed milk",
+        "cream",
+        "cinnamon"
+      ],
+      "allergens": [
+        "wheat",
+        "egg",
+        "milk"
+      ],
+      "servingSize": "1 slice"
+    },
+    "sourceMetadata": {
+      "merchantName": "Congress Ave Tavern",
+      "merchantType": "restaurant_bar",
+      "city": "Austin",
+      "posCategory": "CAKE",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "cake"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-101",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-101",
+    "canonicalProductId": null,
+    "name": "Chicago River Architecture Walking Tour",
+    "description": "A guided 90-minute walk along the Chicago River highlighting landmark buildings and their architects.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 32,
+      "city": "Chicago",
+      "durationMinutes": 90,
+      "language": "English",
+      "meetingPoint": "Michigan Avenue Bridge"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TOUR",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-102",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-102",
+    "canonicalProductId": null,
+    "name": "Chicago Loop Landmark Walking Tour",
+    "description": "A two-hour guided route through the Loop covering historic theaters, public art, and notable architecture.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 38,
+      "city": "Chicago",
+      "durationMinutes": 120,
+      "language": "English",
+      "meetingPoint": "Chicago Cultural Center"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TOUR",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-103",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-103",
+    "canonicalProductId": null,
+    "name": "Pilsen Mexican Food Tasting Walk",
+    "description": "A guide-led neighborhood walk featuring tastings at three Mexican-owned food businesses in Pilsen.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 79,
+      "city": "Chicago",
+      "durationMinutes": 180,
+      "language": "English",
+      "meetingPoint": "18th Street Pink Line Station",
+      "tastingsIncluded": 3
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TOUR",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-104",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-104",
+    "canonicalProductId": null,
+    "name": "West Loop Restaurant Tasting Tour",
+    "description": "A small-group food tour with samples from independent restaurants in Chicago’s West Loop.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 95,
+      "city": "Chicago",
+      "durationMinutes": 210,
+      "language": "English",
+      "meetingPoint": "Randolph Street and Halsted Street",
+      "tastingsIncluded": 5
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TOUR",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-105",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-105",
+    "canonicalProductId": null,
+    "name": "Art Institute of Chicago General Admission",
+    "description": "Admission provides access to the museum’s permanent collection and galleries open on the selected date.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 32,
+      "city": "Chicago",
+      "durationMinutes": 240,
+      "ticketType": "Adult admission",
+      "venue": "Art Institute of Chicago"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-106",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-106",
+    "canonicalProductId": null,
+    "name": "Museum of Contemporary Art Chicago Admission",
+    "description": "A timed-entry ticket grants access to current exhibitions and the museum’s contemporary art collection.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 22,
+      "city": "Chicago",
+      "durationMinutes": 180,
+      "ticketType": "Adult admission",
+      "venue": "Museum of Contemporary Art Chicago"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-107",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-107",
+    "canonicalProductId": null,
+    "name": "Chicago History Museum General Admission",
+    "description": "Admission includes access to permanent exhibits on Chicago’s neighborhoods, people, and civic history.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 19,
+      "city": "Chicago",
+      "durationMinutes": 150,
+      "ticketType": "Adult admission",
+      "venue": "Chicago History Museum"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-108",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-108",
+    "canonicalProductId": null,
+    "name": "DuSable Black History Museum Admission",
+    "description": "A general admission ticket provides entry to exhibitions documenting Black history and culture.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 15,
+      "city": "Chicago",
+      "durationMinutes": 120,
+      "ticketType": "Adult admission",
+      "venue": "DuSable Black History Museum and Education Center"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-109",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-109",
+    "canonicalProductId": null,
+    "name": "Field Museum All-Access Pass",
+    "description": "This museum pass includes general admission and entry to the permanent exhibition halls.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 32,
+      "city": "Chicago",
+      "durationMinutes": 240,
+      "ticketType": "All-access pass",
+      "venue": "Field Museum"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-110",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-110",
+    "canonicalProductId": null,
+    "name": "Museum of Science and Industry Entry Ticket",
+    "description": "Timed admission grants access to the museum’s permanent science and technology exhibits.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 25,
+      "city": "Chicago",
+      "durationMinutes": 240,
+      "ticketType": "Adult admission",
+      "venue": "Griffin Museum of Science and Industry"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TICKET",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m39:G2-111",
+    "merchantId": "m39",
+    "sourceSkuId": "G2-111",
+    "canonicalProductId": null,
+    "name": "Chicago River Architecture Boat Tour",
+    "description": "A licensed guide narrates a 75-minute boat cruise past major architectural landmarks along the Chicago River.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 49,
+      "city": "Chicago",
+      "durationMinutes": 75,
+      "language": "English",
+      "departurePoint": "Michigan Avenue dock",
+      "ticketType": "Adult cruise"
+    },
+    "sourceMetadata": {
+      "merchantName": "Loop Theater & Concert Tix",
+      "merchantType": "ticket_vendor",
+      "city": "Chicago",
+      "posCategory": "TOUR",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF101",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF101",
+    "canonicalProductId": null,
+    "name": "Chinatown Alleys and Temples Walking Tour",
+    "description": "A two-hour guided walk through San Francisco Chinatown's historic streets, temples, and public squares.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 45,
+      "durationMinutes": 120,
+      "language": "English",
+      "meetingPoint": "Portsmouth Square",
+      "city": "San Francisco",
+      "groupSizeMax": 12
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF102",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF102",
+    "canonicalProductId": null,
+    "name": "Castro LGBTQ+ History Walking Tour",
+    "description": "A local guide leads a two-hour walk tracing the Castro's LGBTQ+ history and neighborhood landmarks.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 48,
+      "durationMinutes": 120,
+      "language": "English",
+      "meetingPoint": "Castro Street",
+      "city": "San Francisco",
+      "groupSizeMax": 15
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF103",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF103",
+    "canonicalProductId": null,
+    "name": "Barbary Coast and Gold Rush Walking Tour",
+    "description": "This guided walk visits historic sites associated with the Gold Rush and San Francisco's Barbary Coast era.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 39,
+      "durationMinutes": 105,
+      "language": "English",
+      "meetingPoint": "Jackson Square",
+      "city": "San Francisco",
+      "groupSizeMax": 14
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "walking-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF104",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF104",
+    "canonicalProductId": null,
+    "name": "Mission District Tacos and Murals Food Tour",
+    "description": "A three-hour neighborhood tour pairs tastings at local taquerias with stops at Mission District murals.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 89,
+      "durationMinutes": 180,
+      "tastingsIncluded": 5,
+      "dietaryOptions": "Vegetarian available with advance notice",
+      "meetingPoint": "24th Street BART station",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF105",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF105",
+    "canonicalProductId": null,
+    "name": "Ferry Building Artisan Food Walk",
+    "description": "A guide introduces guests to specialty food vendors and regional ingredients inside the Ferry Building Marketplace.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 72,
+      "durationMinutes": 120,
+      "tastingsIncluded": 6,
+      "language": "English",
+      "meetingPoint": "Ferry Building main entrance",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "food-tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF106",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF106",
+    "canonicalProductId": null,
+    "name": "Exploratorium General Admission",
+    "description": "Admission provides access to the Exploratorium's interactive science and art exhibits at Pier 15.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 39.95,
+      "admissionType": "General",
+      "validity": "One day",
+      "venue": "Exploratorium",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "ADMISSIONS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF107",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF107",
+    "canonicalProductId": null,
+    "name": "California Academy of Sciences Day Ticket",
+    "description": "A day ticket includes entry to the aquarium, planetarium, rainforest dome, and natural history museum.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 45.95,
+      "admissionType": "General",
+      "validity": "One day",
+      "venue": "California Academy of Sciences",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "ADMISSIONS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF108",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF108",
+    "canonicalProductId": null,
+    "name": "de Young Museum General Admission",
+    "description": "General admission grants access to the de Young Museum's American art collections and special exhibitions when available.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 20,
+      "admissionType": "General",
+      "venue": "de Young Museum",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "ADMISSIONS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "art-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF109",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF109",
+    "canonicalProductId": null,
+    "name": "Cable Car Museum Entry",
+    "description": "Entry to the Cable Car Museum includes exhibits on the city's cable car system and access to the historic machinery room.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 14.99,
+      "admissionType": "General",
+      "venue": "Cable Car Museum",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "ADMISSIONS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF110",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF110",
+    "canonicalProductId": null,
+    "name": "USS Pampanito Submarine Museum Ticket",
+    "description": "This ticket provides self-guided access aboard the World War II submarine USS Pampanito at Fisherman's Wharf.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 25,
+      "admissionType": "Self-guided",
+      "venue": "USS Pampanito",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "ADMISSIONS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "history-museums"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "_id": "sku:m40:G2-SF111",
+    "merchantId": "m40",
+    "sourceSkuId": "G2-SF111",
+    "canonicalProductId": null,
+    "name": "Alcatraz Island Day Tour with Ferry",
+    "description": "A round-trip ferry ticket and audio tour provide access to Alcatraz Island and the former federal penitentiary.",
+    "imageLinks": [
+      "/assets/theater-ticket-demo.svg"
+    ],
+    "attributes": {
+      "priceUsd": 49,
+      "durationMinutes": 180,
+      "transportation": "Round-trip ferry",
+      "audioLanguages": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Japanese"
+      ],
+      "departurePoint": "Pier 33",
+      "city": "San Francisco"
+    },
+    "sourceMetadata": {
+      "merchantName": "Bay Area Live Box Office",
+      "merchantType": "live_venue",
+      "city": "San Francisco",
+      "posCategory": "TOURS",
+      "generatedBy": "gpt-6-luna"
+    },
+    "conceptIds": [
+      "tours"
+    ],
+    "tagStatus": "accepted",
+    "taxonomyVersion": "demo-v1",
+    "updatedAt": "2026-12-08T00:00:00Z"
   }
 ]

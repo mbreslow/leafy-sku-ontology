@@ -22,11 +22,11 @@ const VERTICAL_CONCEPTS = {
   restaurant: [
     "entree", "seafood", "fatty-fish", "salmon", "atlantic-salmon", "tuna",
     "shellfish", "shrimp", "oysters", "poultry", "beef", "pasta", "mac-and-cheese",
-    "spaghetti", "snack", "potato-chips", "beer", "lager", "ipa", "stout",
-    "wine", "red-wine", "merlot", "cabernet-sauvignon", "white-wine", "chardonnay",
-    "sauvignon-blanc", "sparkling-wine", "spirits", "whiskey", "gin",
-    "non-alcoholic-beverage", "non-alcoholic-beer", "soft-drink", "cola",
-    "coffee", "tea", "sparkling-water",
+    "spaghetti", "desserts", "cake", "appetizers", "salads", "snack", "potato-chips",
+    "beer", "lager", "ipa", "stout", "wine", "red-wine", "merlot",
+    "cabernet-sauvignon", "white-wine", "chardonnay", "sauvignon-blanc",
+    "sparkling-wine", "spirits", "whiskey", "gin", "non-alcoholic-beverage",
+    "non-alcoholic-beer", "soft-drink", "cola", "coffee", "tea", "sparkling-water",
   ],
   bodega: [
     "soft-drink", "cola", "coffee", "tea", "sparkling-water", "non-alcoholic-beverage",
@@ -53,7 +53,8 @@ const VERTICAL_CONCEPTS = {
     "experience", "performing-arts", "theater", "musical", "play", "comedy",
     "stand-up-comedy", "improv-comedy", "dance", "opera", "live-music", "jazz",
     "bebop", "blues", "rock", "indie-rock", "classical", "hip-hop", "electronic",
-    "folk", "pop",
+    "folk", "pop", "tours", "walking-tours", "food-tours", "museums",
+    "art-museums", "history-museums",
   ],
 };
 
@@ -148,6 +149,16 @@ function pickImageForConcept(conceptId, vertical) {
     electronic: "/assets/live-music-demo.svg",
     folk: "/assets/live-music-demo.svg",
     pop: "/assets/live-music-demo.svg",
+    tours: "/assets/theater-ticket-demo.svg",
+    "walking-tours": "/assets/theater-ticket-demo.svg",
+    "food-tours": "/assets/theater-ticket-demo.svg",
+    museums: "/assets/theater-ticket-demo.svg",
+    "art-museums": "/assets/theater-ticket-demo.svg",
+    "history-museums": "/assets/theater-ticket-demo.svg",
+    desserts: "/assets/house-special-demo.svg",
+    cake: "/assets/house-special-demo.svg",
+    appetizers: "/assets/house-special-demo.svg",
+    salads: "/assets/house-special-demo.svg",
   };
   if (map[conceptId]) return map[conceptId];
   if (vertical === "electronics") return "/assets/headphones-demo.svg";
@@ -183,6 +194,7 @@ function parseArgs(argv) {
     mode: "replace",
     target: DEFAULT_TARGET,
     add: null,
+    concepts: null,
     model: DEFAULT_MODEL,
     batchSize: DEFAULT_BATCH_SIZE,
     concurrency: DEFAULT_CONCURRENCY,
@@ -196,13 +208,16 @@ function parseArgs(argv) {
     else if (arg === "--replace") args.mode = "replace";
     else if (arg === "--append") args.mode = "append";
     else if (arg === "--dry-run") args.dryRun = true;
-    else if (["--target", "--add", "--model", "--batch-size", "--concurrency"].includes(arg)) {
+    else if (["--target", "--add", "--concepts", "--model", "--batch-size", "--concurrency"].includes(arg)) {
       const val = argv[++i];
       if (!val) throw new Error(`${arg} requires a value.`);
       if (arg === "--target") args.target = Number(val);
       if (arg === "--add") {
         args.add = Number(val);
         args.mode = "append";
+      }
+      if (arg === "--concepts") {
+        args.concepts = val.split(",").map((s) => s.trim()).filter(Boolean);
       }
       if (arg === "--model") args.model = val;
       if (arg === "--batch-size") args.batchSize = Number(val);
@@ -376,21 +391,33 @@ async function main() {
     return;
   }
 
-  // Distribute neededTotal evenly across all 40 merchants
+  // Filter merchants to those supporting requested --concepts (if specified)
+  const conceptFilter = args.concepts ? new Set(args.concepts) : null;
+  const eligible = MERCHANTS.map((merchant) => {
+    const vertical = getVerticalKey(merchant.merchantType);
+    const allowedConcepts = conceptFilter
+      ? VERTICAL_CONCEPTS[vertical].filter((c) => conceptFilter.has(c))
+      : VERTICAL_CONCEPTS[vertical];
+    return { merchant, vertical, allowedConcepts };
+  }).filter((entry) => entry.allowedConcepts.length > 0);
+
+  if (eligible.length === 0) {
+    throw new Error("No merchants match the specified --concepts.");
+  }
+
+  // Distribute neededTotal evenly across eligible merchants
   const perMerchantCounts = new Map();
-  const basePerMerchant = Math.floor(neededTotal / MERCHANTS.length);
-  let remainder = neededTotal % MERCHANTS.length;
-  for (const m of MERCHANTS) {
+  const basePerMerchant = Math.floor(neededTotal / eligible.length);
+  let remainder = neededTotal % eligible.length;
+  for (const { merchant } of eligible) {
     const extra = remainder > 0 ? 1 : 0;
     if (remainder > 0) remainder--;
-    perMerchantCounts.set(m.merchantId, basePerMerchant + extra);
+    perMerchantCounts.set(merchant.merchantId, basePerMerchant + extra);
   }
 
   const jobs = [];
-  for (const merchant of MERCHANTS) {
+  for (const { merchant, vertical, allowedConcepts } of eligible) {
     const countForMerchant = perMerchantCounts.get(merchant.merchantId) || 0;
-    const vertical = getVerticalKey(merchant.merchantType);
-    const allowedConcepts = VERTICAL_CONCEPTS[vertical];
     let remaining = countForMerchant;
     let batchIndex = 0;
     while (remaining > 0) {
@@ -402,7 +429,7 @@ async function main() {
   }
 
   console.log(
-    `${args.dryRun ? "[dry-run] Would generate" : "Generating"} ${neededTotal} SKUs across ${MERCHANTS.length} merchants in ${jobs.length} batches (concurrency=${args.concurrency}, model=${args.model}).`,
+    `${args.dryRun ? "[dry-run] Would generate" : "Generating"} ${neededTotal} SKUs across ${eligible.length} merchants in ${jobs.length} batches (concurrency=${args.concurrency}, model=${args.model}).`,
   );
   if (args.dryRun) return;
 
