@@ -116,7 +116,7 @@ export default function App() {
             <img src="/assets/mongodb-leaf.svg" alt="MongoDB" />
             <div>
               <div className="brand-title">
-                leafy <span>SKU Ontology</span>
+                <span>SKU Ontology</span>
               </div>
               <div className="brand-sub">MongoDB Operational Data Layer · Explainable PoC</div>
             </div>
