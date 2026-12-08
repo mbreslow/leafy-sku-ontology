@@ -1,0 +1,470 @@
+{
+  "source": "https://grove.aix.prod.corp.mongodb.com/catalog",
+  "capturedAt": "2026-12-08",
+  "units": {
+    "pricePerMTok": "USD per 1M tokens",
+    "contextWindowTokens": "tokens"
+  },
+  "models": [
+    {
+      "gatewayId": "gpt-6.1-sol",
+      "displayName": "GPT-6.1 Sol",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 1.48, "output": 7.40, "cacheRead": 0.074, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6.2-astra",
+      "displayName": "GPT-6.2 Astra",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 5.92, "output": 29.60, "cacheRead": 0.296, "cacheWrite": 7.40 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6.2-sol",
+      "displayName": "GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 1.48, "output": 7.40, "cacheRead": 0.074, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6-astra",
+      "displayName": "GPT-6 Astra",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 7.40, "output": 37.00, "cacheRead": 0.74, "cacheWrite": 9.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6.1-terra",
+      "displayName": "GPT-6.1 Terra",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 0.74, "output": 3.70, "cacheRead": 0.037, "cacheWrite": 0.925 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6-sol",
+      "displayName": "GPT-6 Sol",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 1.48, "output": 7.40, "cacheRead": 0.148, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-6-luna",
+      "displayName": "GPT-6 Luna",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 0.074, "output": 0.37, "cacheRead": 0.0074, "cacheWrite": 0.0925 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.6-luna",
+      "displayName": "GPT-5.6 Luna",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 0.148, "output": 0.888, "cacheRead": 0.0148, "cacheWrite": 0.185 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.6-sol",
+      "displayName": "GPT-5.6 Sol",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 3.70, "output": 22.20, "cacheRead": 0.37, "cacheWrite": 4.625 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.6-terra",
+      "displayName": "GPT-5.6 Terra",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 1.48, "output": 8.88, "cacheRead": 0.148, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.5",
+      "displayName": "GPT-5.5",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 3.70, "output": 22.20, "cacheRead": 0.37, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.4",
+      "displayName": "GPT-5.4",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1050000,
+      "pricePerMTok": { "input": 1.85, "output": 11.10, "cacheRead": 0.185, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.4-mini",
+      "displayName": "GPT-5.4 Mini",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 400000,
+      "pricePerMTok": { "input": 0.555, "output": 3.33, "cacheRead": 0.0555, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.4-nano",
+      "displayName": "GPT-5.4 Nano",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 400000,
+      "pricePerMTok": { "input": 0.148, "output": 0.925, "cacheRead": 0.0148, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.3-codex",
+      "displayName": "GPT-5.3 Codex",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 400000,
+      "pricePerMTok": { "input": 1.295, "output": 10.36, "cacheRead": 0.1295, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5.2",
+      "displayName": "GPT-5.2",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 400000,
+      "pricePerMTok": { "input": 1.295, "output": 10.36, "cacheRead": 0.1295, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-5-codex",
+      "displayName": "GPT-5 Codex",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 400000,
+      "pricePerMTok": { "input": 0.925, "output": 7.40, "cacheRead": 0.0925, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-4.1",
+      "displayName": "GPT-4.1",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "Chat",
+      "contextWindowTokens": 1047576,
+      "pricePerMTok": { "input": 1.48, "output": 5.92, "cacheRead": 0.37, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": false, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-4.1-mini",
+      "displayName": "GPT-4.1 Mini",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "Chat",
+      "contextWindowTokens": 1047576,
+      "pricePerMTok": { "input": 0.296, "output": 1.184, "cacheRead": 0.074, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": false, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-4o",
+      "displayName": "GPT-4o",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "Chat",
+      "contextWindowTokens": 128000,
+      "pricePerMTok": { "input": 2.035, "output": 8.14, "cacheRead": 0.925, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": false, "embedding": false }
+    },
+    {
+      "gatewayId": "gpt-4o-mini",
+      "displayName": "GPT-4o Mini",
+      "lab": "OpenAI",
+      "status": "Healthy",
+      "type": "Chat",
+      "contextWindowTokens": 128000,
+      "pricePerMTok": { "input": 0.1221, "output": 0.4884, "cacheRead": 0.0555, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": false, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-fable-5-2",
+      "displayName": "Claude Fable 5.2",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 5.92, "output": 29.60, "cacheRead": 0.148, "cacheWrite": 7.40 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-fable-5-1",
+      "displayName": "Claude Fable 5.1",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 7.40, "output": 37.00, "cacheRead": 0.185, "cacheWrite": 9.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-fable-5",
+      "displayName": "Claude Fable 5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 7.40, "output": 37.00, "cacheRead": 0.74, "cacheWrite": 9.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-5-5",
+      "displayName": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 2.96, "output": 14.80, "cacheRead": 0.148, "cacheWrite": 3.70 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-5",
+      "displayName": "Claude Opus 5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 3.70, "output": 18.50, "cacheRead": 0.37, "cacheWrite": 4.625 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-sonnet-5-5",
+      "displayName": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 1.48, "output": 7.40, "cacheRead": 0.074, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-sonnet-5",
+      "displayName": "Claude Sonnet 5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 1.48, "output": 7.40, "cacheRead": 0.148, "cacheWrite": 1.85 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-4-8",
+      "displayName": "Claude Opus 4.8",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 3.70, "output": 18.50, "cacheRead": 0.37, "cacheWrite": 4.625 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-4-7",
+      "displayName": "Claude Opus 4.7",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 5.00, "output": 25.00, "cacheRead": 0.50, "cacheWrite": 6.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-4-6",
+      "displayName": "Claude Opus 4.6",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 5.00, "output": 25.00, "cacheRead": 0.50, "cacheWrite": 6.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-sonnet-4-6",
+      "displayName": "Claude Sonnet 4.6",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 3.00, "output": 15.00, "cacheRead": 0.30, "cacheWrite": 3.75 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-opus-4-5",
+      "displayName": "Claude Opus 4.5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 200000,
+      "pricePerMTok": { "input": 5.00, "output": 25.00, "cacheRead": 0.50, "cacheWrite": 6.25 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-haiku-5-5",
+      "displayName": "Claude Haiku 5.5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1000000,
+      "pricePerMTok": { "input": 0.074, "output": 0.37, "cacheRead": 0.0074, "cacheWrite": 0.0925 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "claude-haiku-4-5",
+      "displayName": "Claude Haiku 4.5",
+      "lab": "Anthropic",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 200000,
+      "pricePerMTok": { "input": 0.74, "output": 3.70, "cacheRead": 0.074, "cacheWrite": 0.925 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "cohere-command-a",
+      "displayName": "Cohere Command A",
+      "lab": "Cohere",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 131072,
+      "pricePerMTok": { "input": 1.85, "output": 7.40, "cacheRead": null, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "amazon-ergo-1.0",
+      "displayName": "Amazon Ergo 1.0",
+      "lab": "Amazon",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1048576,
+      "pricePerMTok": { "input": 0.735, "output": 2.205, "cacheRead": 0.0221, "cacheWrite": 0.9188 },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "grok-4.7",
+      "displayName": "Grok 4.7",
+      "lab": "xAI",
+      "status": "Down",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 500000,
+      "pricePerMTok": { "input": 0.30, "output": 0.90, "cacheRead": 0.075, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "Cohere-embed-v3-multilingual",
+      "displayName": "Cohere Embed V3 Multilingual",
+      "lab": "Cohere",
+      "status": "Healthy",
+      "type": "Embedding",
+      "contextWindowTokens": 512,
+      "pricePerMTok": { "input": 0.074, "output": 0.00, "cacheRead": null, "cacheWrite": null },
+      "capabilities": { "chat": false, "reasoning": false, "embedding": true }
+    },
+    {
+      "gatewayId": null,
+      "displayName": "Voyage 4 Large",
+      "lab": "Voyage AI",
+      "status": "Healthy",
+      "type": "Embedding",
+      "contextWindowTokens": 32000,
+      "pricePerMTok": { "input": 0.12, "output": 0.00, "cacheRead": null, "cacheWrite": null },
+      "capabilities": { "chat": false, "reasoning": false, "embedding": true }
+    },
+    {
+      "gatewayId": null,
+      "displayName": "Voyage 4",
+      "lab": "Voyage AI",
+      "status": "Healthy",
+      "type": "Embedding",
+      "contextWindowTokens": 32000,
+      "pricePerMTok": { "input": 0.06, "output": 0.00, "cacheRead": null, "cacheWrite": null },
+      "capabilities": { "chat": false, "reasoning": false, "embedding": true }
+    },
+    {
+      "gatewayId": null,
+      "displayName": "Voyage 4 Lite",
+      "lab": "Voyage AI",
+      "status": "Healthy",
+      "type": "Embedding",
+      "contextWindowTokens": 32000,
+      "pricePerMTok": { "input": 0.02, "output": 0.00, "cacheRead": null, "cacheWrite": null },
+      "capabilities": { "chat": false, "reasoning": false, "embedding": true }
+    },
+    {
+      "gatewayId": "glm-5.3",
+      "displayName": "GLM 5.3",
+      "lab": "Z.ai",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1048575,
+      "pricePerMTok": { "input": 1.295, "output": 4.07, "cacheRead": 0.2405, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "glm-5.3-flash",
+      "displayName": "GLM 5.3 Flash",
+      "lab": "Z.ai",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1048573,
+      "pricePerMTok": { "input": 0.1391, "output": 0.4625, "cacheRead": 0.0281, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "Kimi-K2.7-Code",
+      "displayName": "Kimi K2.7 Code",
+      "lab": "Moonshot AI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 262144,
+      "pricePerMTok": { "input": 0.703, "output": 2.96, "cacheRead": 0.1406, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    },
+    {
+      "gatewayId": "kimi-k3",
+      "displayName": "Kimi K3",
+      "lab": "Moonshot AI",
+      "status": "Healthy",
+      "type": "ChatReasoning",
+      "contextWindowTokens": 1048576,
+      "pricePerMTok": { "input": 2.22, "output": 11.10, "cacheRead": 0.222, "cacheWrite": null },
+      "capabilities": { "chat": true, "reasoning": true, "embedding": false }
+    }
+  ]
+}

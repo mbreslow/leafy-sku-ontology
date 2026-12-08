@@ -202,6 +202,67 @@ export async function ensureCollectionsAndIndexes(db) {
       name: "idx_review_sku_status_recent",
     },
   ]);
+
+  await ensureSearchIndexes(db);
+}
+
+export async function ensureSearchIndexes(db) {
+  const coll = db.collection("taxonomy_nodes");
+  let existingNames = new Set();
+  try {
+    const existing = await coll.listSearchIndexes().toArray();
+    existingNames = new Set(existing.map((idx) => idx.name));
+  } catch {
+    // Non-Atlas deployment (e.g. local MongoMemoryReplSet) — skip Atlas Search index creation
+    return;
+  }
+
+  const desired = [
+    {
+      name: "taxonomy_search",
+      type: "search",
+      definition: {
+        mappings: {
+          dynamic: false,
+          fields: {
+            taxonomyVersion: { type: "token" },
+            _id: { type: "token" },
+            label: { type: "string" },
+            synonyms: { type: "string" },
+            description: { type: "string" },
+          },
+        },
+      },
+    },
+    {
+      name: "taxonomy_vector_search",
+      type: "vectorSearch",
+      definition: {
+        fields: [
+          {
+            type: "autoEmbed",
+            modality: "text",
+            path: "description",
+            model: "voyage-4",
+          },
+          {
+            type: "filter",
+            path: "taxonomyVersion",
+          },
+          {
+            type: "filter",
+            path: "_id",
+          },
+        ],
+      },
+    },
+  ];
+
+  for (const idx of desired) {
+    if (!existingNames.has(idx.name)) {
+      await coll.createSearchIndex(idx);
+    }
+  }
 }
 
 export function validateOntologyIntegrity({

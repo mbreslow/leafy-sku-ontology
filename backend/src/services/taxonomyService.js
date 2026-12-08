@@ -97,15 +97,40 @@ export async function getTaxonomyTree(db, taxonomyVersion) {
 
   const roots = sortedNodes.filter((n) => !childSet.has(n._id)).map((n) => nodeMap.get(n._id));
 
-  // Compute depth map dynamically from edges
+  // Compute depth map and pre-order hierarchy list from roots (siblings sorted by label)
   const depthMap = new Map();
-  const bfs = roots.map((r) => ({ node: r, depth: 0 }));
-  while (bfs.length > 0) {
-    const { node, depth } = bfs.shift();
+  const orderedConcepts = [];
+  const visited = new Set();
+  const rawById = new Map(sortedNodes.map((n) => [n._id, n]));
+
+  const visit = (node, depth) => {
+    if (visited.has(node._id)) return;
+    visited.add(node._id);
     depthMap.set(node._id, depth);
     node.depth = depth;
+    const raw = rawById.get(node._id);
+    if (raw) {
+      orderedConcepts.push({
+        ...raw,
+        depth,
+        lateralCount: node.lateralCount ?? 0,
+      });
+    }
     for (const c of node.children) {
-      bfs.push({ node: c, depth: depth + 1 });
+      visit(c, depth + 1);
+    }
+  };
+
+  for (const r of roots) {
+    visit(r, 0);
+  }
+  for (const n of sortedNodes) {
+    if (!visited.has(n._id)) {
+      orderedConcepts.push({
+        ...n,
+        depth: depthMap.get(n._id) ?? 0,
+        lateralCount: nodeMap.get(n._id)?.lateralCount ?? 0,
+      });
     }
   }
 
@@ -113,11 +138,7 @@ export async function getTaxonomyTree(db, taxonomyVersion) {
   return {
     taxonomyVersion,
     roots,
-    concepts: sortedNodes.map((n) => ({
-      ...n,
-      depth: depthMap.get(n._id) ?? 0,
-      lateralCount: nodeMap.get(n._id)?.lateralCount ?? 0,
-    })),
+    concepts: orderedConcepts,
     lateralEdges,
     truncated: nodes.length > MAX_ONTOLOGY_NODES,
     inspector: sanitizeInspector({

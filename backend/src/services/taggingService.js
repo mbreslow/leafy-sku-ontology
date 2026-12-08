@@ -2,8 +2,12 @@ import crypto from "node:crypto";
 import { getConfig } from "../config.js";
 import { sanitizeInspector } from "../db/client.js";
 import { REPLAY_SUGGESTIONS } from "../seed/replayFixtures.js";
-import { callLiveLlm } from "./llmAdapter.js";
-import { expandConcept, resolveBreadcrumbsForConceptIds } from "./taxonomyService.js";
+import { buildLiveLlmRequest, callLiveLlm } from "./llmAdapter.js";
+import {
+  buildAncestorChain,
+  expandConcept,
+  resolveBreadcrumbsForConceptIds,
+} from "./taxonomyService.js";
 
 const MAX_CANDIDATES = 10;
 const MAX_SUGGESTIONS = 5;
@@ -166,13 +170,80 @@ export function validateProposalOutput({
   };
 }
 
-export async function retrieveCandidateConcepts(db, sku, { branchConceptId, taxonomyVersion }) {
-  let scopedNodes = await db
-    .collection("taxonomy_nodes")
-    .find({ taxonomyVersion })
-    .sort({ label: 1 })
-    .toArray();
+export function buildCandidateRetrievalPipeline({ skuText, taxonomyVersion, allowedIds = null }) {
+  const vectorFilter = allowedIds
+    ? { $and: [{ taxonomyVersion: { $eq: taxonomyVersion } }, { _id: { $in: allowedIds } }] }
+    : { taxonomyVersion: { $eq: taxonomyVersion } };
 
+  const searchFilters = [{ equals: { path: "taxonomyVersion", value: taxonomyVersion } }];
+  if (allowedIds) {
+    searchFilters.push({ in: { path: "_id", value: allowedIds } });
+  }
+
+  return [
+    {
+      $rankFusion: {
+        input: {
+          pipelines: {
+            vectorPipeline: [
+              {
+                $vectorSearch: {
+                  index: "taxonomy_vector_search",
+                  path: "description",
+                  query: skuText,
+                  filter: vectorFilter,
+                  numCandidates: 50,
+                  limit: MAX_CANDIDATES,
+                },
+              },
+            ],
+            searchPipeline: [
+              {
+                $search: {
+                  index: "taxonomy_search",
+                  compound: {
+                    filter: searchFilters,
+                    should: [
+                      { phrase: { query: skuText, path: "label", score: { boost: { value: 10 } } } },
+                      { phrase: { query: skuText, path: "synonyms", score: { boost: { value: 7 } } } },
+                      { text: { query: skuText, path: "label", score: { boost: { value: 4 } } } },
+                      { text: { query: skuText, path: "synonyms", score: { boost: { value: 2 } } } },
+                      { text: { query: skuText, path: "description", score: { boost: { value: 1 } } } },
+                    ],
+                  },
+                },
+              },
+              { $limit: MAX_CANDIDATES },
+            ],
+          },
+        },
+        combination: {
+          weights: {
+            vectorPipeline: 0.6,
+            searchPipeline: 0.4,
+          },
+        },
+        scoreDetails: true,
+      },
+    },
+    { $addFields: { score: { $meta: "score" }, scoreDetails: { $meta: "scoreDetails" } } },
+    { $limit: MAX_CANDIDATES },
+    {
+      $graphLookup: {
+        from: "taxonomy_edges",
+        startWith: "$_id",
+        connectFromField: "sourceID",
+        connectToField: "targetID",
+        as: "ancestorEdges",
+        maxDepth: 6,
+        restrictSearchWithMatch: { taxonomyVersion, relationshipType: "parent-child" },
+      },
+    },
+  ];
+}
+
+export async function retrieveCandidateConcepts(db, sku, { branchConceptId, taxonomyVersion }) {
+  let allowedIds = null;
   if (branchConceptId) {
     const branch = await expandConcept(db, branchConceptId, {
       direction: "descendants",
@@ -181,61 +252,110 @@ export async function retrieveCandidateConcepts(db, sku, { branchConceptId, taxo
       taxonomyVersion,
     });
     if (branch) {
-      const allowed = new Set(branch.hierarchyConceptIds);
-      scopedNodes = scopedNodes.filter((n) => allowed.has(n._id));
+      allowedIds = branch.hierarchyConceptIds;
     }
   }
 
-  const skuText = [
-    sku.name,
-    sku.description,
-    JSON.stringify(sku.attributes || {}),
-  ]
-    .join(" ")
-    .toLowerCase();
-  const skuTokens = new Set(normalizeTokens(skuText));
+  const skuText = [sku.name, sku.description, JSON.stringify(sku.attributes || {})]
+    .filter(Boolean)
+    .join(" ");
 
-  const scored = scopedNodes.map((node) => {
-    const labelLower = node.label.toLowerCase();
-    let score = 0;
-    if (skuText.includes(labelLower)) score += 10;
+  const pipeline = buildCandidateRetrievalPipeline({ skuText, taxonomyVersion, allowedIds });
 
-    for (const syn of node.synonyms || []) {
-      const synLower = syn.toLowerCase();
-      if (skuText.includes(synLower)) score += 7;
-      for (const tok of normalizeTokens(synLower)) {
-        if (skuTokens.has(tok)) score += 2;
+  try {
+    const [docs, allNodes] = await Promise.all([
+      db.collection("taxonomy_nodes").aggregate(pipeline).toArray(),
+      db
+        .collection("taxonomy_nodes")
+        .find({ taxonomyVersion }, { projection: { _id: 1, label: 1 } })
+        .toArray(),
+    ]);
+    const labelMap = new Map(allNodes.map((n) => [n._id, n.label]));
+
+    const candidates = docs.map((doc) => {
+      const chain = [...buildAncestorChain(doc._id, doc.ancestorEdges || []), doc._id];
+      const breadcrumb = chain.map((id) => ({ id, label: labelMap.get(id) || id }));
+      return {
+        ...doc,
+        retrievalScore: Number((doc.score ?? 0).toFixed(5)),
+        breadcrumb,
+        breadcrumbLabels: breadcrumb.map((b) => b.label).join(" -> "),
+      };
+    });
+
+    return {
+      candidates,
+      retrievalEngine: "atlas-rankFusion",
+      pipeline,
+      fallbackReason: null,
+    };
+  } catch (err) {
+    // Graceful fallback when running against local MongoMemoryReplSet without Atlas Search
+    let scopedNodes = await db
+      .collection("taxonomy_nodes")
+      .find({ taxonomyVersion })
+      .sort({ label: 1 })
+      .toArray();
+    if (allowedIds) {
+      const allowedSet = new Set(allowedIds);
+      scopedNodes = scopedNodes.filter((n) => allowedSet.has(n._id));
+    }
+
+    const skuLower = skuText.toLowerCase();
+    const skuTokens = new Set(normalizeTokens(skuLower));
+
+    const scored = scopedNodes.map((node) => {
+      const labelLower = node.label.toLowerCase();
+      let score = 0;
+      if (skuLower.includes(labelLower)) score += 10;
+
+      for (const syn of node.synonyms || []) {
+        const synLower = syn.toLowerCase();
+        if (skuLower.includes(synLower)) score += 7;
+        for (const tok of normalizeTokens(synLower)) {
+          if (skuTokens.has(tok)) score += 2;
+        }
       }
-    }
 
-    for (const tok of normalizeTokens(node.label)) {
-      if (skuTokens.has(tok)) score += 4;
-    }
-    for (const tok of normalizeTokens(node.description)) {
-      if (skuTokens.has(tok)) score += 1;
-    }
+      for (const tok of normalizeTokens(node.label)) {
+        if (skuTokens.has(tok)) score += 4;
+      }
+      for (const tok of normalizeTokens(node.description)) {
+        if (skuTokens.has(tok)) score += 1;
+      }
 
-    return { node, score };
-  });
+      return { node, score };
+    });
 
-  scored.sort((a, b) => b.score - a.score || a.node.label.localeCompare(b.node.label));
-  const topCandidates = scored.slice(0, MAX_CANDIDATES).map((item) => item.node);
-  const breadcrumbs = await resolveBreadcrumbsForConceptIds(
-    db,
-    topCandidates.map((c) => c._id),
-    taxonomyVersion,
-  );
+    scored.sort((a, b) => b.score - a.score || a.node.label.localeCompare(b.node.label));
+    const topScored = scored.slice(0, MAX_CANDIDATES);
+    const topCandidates = topScored.map((item) => item.node);
+    const scoreById = new Map(topScored.map((item) => [item.node._id, item.score]));
+    const breadcrumbs = await resolveBreadcrumbsForConceptIds(
+      db,
+      topCandidates.map((c) => c._id),
+      taxonomyVersion,
+    );
 
-  return topCandidates.map((c) => ({
-    ...c,
-    breadcrumb: breadcrumbs[c._id] || [{ id: c._id, label: c.label }],
-    breadcrumbLabels: (breadcrumbs[c._id] || []).map((b) => b.label).join(" -> "),
-  }));
+    const candidates = topCandidates.map((c) => ({
+      ...c,
+      retrievalScore: scoreById.get(c._id) ?? 0,
+      breadcrumb: breadcrumbs[c._id] || [{ id: c._id, label: c.label }],
+      breadcrumbLabels: (breadcrumbs[c._id] || []).map((b) => b.label).join(" -> "),
+    }));
+
+    return {
+      candidates,
+      retrievalEngine: "fallback-in-memory",
+      pipeline,
+      fallbackReason: err.message,
+    };
+  }
 }
 
 export async function createTaggingSuggestion(
   db,
-  { skuId, mode = "replay", branchConceptId = null, taxonomyVersion },
+  { skuId, mode = "replay", branchConceptId = null, taxonomyVersion, model = null },
 ) {
   const started = performance.now();
   const normalizedMode = mode === "live" ? "live" : "replay";
@@ -254,10 +374,11 @@ export async function createTaggingSuggestion(
     .toArray();
   const validNodeIds = allNodes.map((n) => n._id);
 
-  const candidates = await retrieveCandidateConcepts(db, sku, {
-    branchConceptId,
-    taxonomyVersion,
-  });
+  const { candidates, retrievalEngine, pipeline, fallbackReason } =
+    await retrieveCandidateConcepts(db, sku, {
+      branchConceptId,
+      taxonomyVersion,
+    });
   const candidateIds = candidates.map((c) => c._id);
 
   const inputSnapshot = {
@@ -273,6 +394,7 @@ export async function createTaggingSuggestion(
 
   let rawOutput;
   let modelInfo;
+  let llmCall;
 
   if (normalizedMode === "replay") {
     const fixture = REPLAY_SUGGESTIONS[sku._id];
@@ -284,10 +406,26 @@ export async function createTaggingSuggestion(
       throw err;
     }
     rawOutput = fixture;
+    const latencyMs = Number((performance.now() - started).toFixed(2));
     modelInfo = {
       model: "replay-fixture-authored",
       promptVersion: fixture.promptVersion || "replay-fixture-v1",
-      latencyMs: Number((performance.now() - started).toFixed(2)),
+      latencyMs,
+    };
+    const { systemPrompt, userPayload } = buildLiveLlmRequest({
+      sku,
+      candidates,
+      taxonomyVersion,
+      allConcepts: allNodes,
+    });
+    llmCall = {
+      executed: false,
+      note: "Replay mode used a saved fixture — no live LLM API call was made. Below is the equivalent prompt payload Live mode would send.",
+      model: modelInfo.model,
+      latencyMs,
+      systemPrompt,
+      userPayload,
+      response: rawOutput,
     };
   } else {
     const liveResult = await callLiveLlm({
@@ -295,9 +433,11 @@ export async function createTaggingSuggestion(
       candidates,
       taxonomyVersion,
       allConcepts: allNodes,
+      model,
     });
     rawOutput = liveResult.output;
     modelInfo = liveResult.modelInfo;
+    llmCall = liveResult.llmCall;
   }
 
   const validated = validateProposalOutput({
@@ -344,6 +484,24 @@ export async function createTaggingSuggestion(
       retrievedCandidateCount: candidates.length,
       candidateIds,
       modelInfo,
+      preLlm: {
+        retrievalEngine,
+        fallbackReason,
+        skuQuery: {
+          collection: "merchant_skus",
+          filter: { _id: sku._id, taxonomyVersion },
+        },
+        pipeline,
+        breadcrumbNote:
+          "Breadcrumbs are NOT stored in MongoDB. They are computed dynamically from the $graphLookup ancestorEdges in the same aggregation pipeline.",
+        topCandidates: candidates.map((c) => ({
+          conceptId: c._id,
+          label: c.label,
+          score: c.retrievalScore ?? 0,
+          computedBreadcrumb: c.breadcrumbLabels,
+        })),
+      },
+      llmCall,
       authoritativeSkuTagsModified: false,
       elapsedMs: Number((performance.now() - started).toFixed(2)),
     }),
@@ -467,16 +625,18 @@ export async function applyReviewDecision(
 }
 
 export async function listTaggingState(db, taxonomyVersion) {
+  const started = performance.now();
+  const reviewsFilter = { taxonomyVersion };
+  const queueFilter = {
+    taxonomyVersion,
+    $or: [
+      { tagStatus: { $in: ["untagged", "pending_review", "abstained"] } },
+      { _id: { $in: ["sku:m05:MAC-01", "sku:m05:CAV-01", "sku:m10:WINE-MAL-750", "sku:m02:HS-001"] } },
+    ],
+  };
   const [reviews, queueSkus] = await Promise.all([
-    db.collection("tagging_reviews").find({ taxonomyVersion }).sort({ createdAt: -1 }).limit(50).toArray(),
-    db
-      .collection("merchant_skus")
-      .find({
-        taxonomyVersion,
-        $or: [{ tagStatus: { $in: ["untagged", "pending_review", "abstained"] } }, { _id: { $in: ["sku:m05:MAC-01", "sku:m10:WINE-MAL-750", "sku:m02:HS-001"] } }],
-      })
-      .sort({ _id: 1 })
-      .toArray(),
+    db.collection("tagging_reviews").find(reviewsFilter).sort({ createdAt: -1 }).limit(50).toArray(),
+    db.collection("merchant_skus").find(queueFilter).sort({ _id: 1 }).toArray(),
   ]);
 
   const missingConceptQueue = [];
@@ -497,5 +657,13 @@ export async function listTaggingState(db, taxonomyVersion) {
     reviews,
     reviewableSkus: queueSkus,
     missingConceptQueue,
+    inspector: sanitizeInspector({
+      operation: "listTaggingState",
+      queries: [
+        { collection: "tagging_reviews", filter: reviewsFilter, sort: { createdAt: -1 }, limit: 50 },
+        { collection: "merchant_skus", filter: queueFilter, sort: { _id: 1 } },
+      ],
+      elapsedMs: Number((performance.now() - started).toFixed(2)),
+    }),
   };
 }

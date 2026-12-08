@@ -242,6 +242,20 @@ const CORE_FIXTURES = [
     tagStatus: "untagged",
   }),
 
+  // 6b. Untagged Semantic-Match Pasta (autoEmbed $vectorSearch + $rankFusion demo — no "mac" or "cheese" in name)
+  makeSku({
+    merchantId: "m05",
+    sourceSkuId: "CAV-01",
+    canonicalProductId: null,
+    name: "Baked Cavatappi in Cheddar Sauce",
+    description: "Cavatappi in cheddar sauce with toasted breadcrumbs and black truffle",
+    imageLinks: ["/assets/mac-and-cheese-demo.svg"],
+    attributes: { preparation: "baked", occasion: "dinner", dietaryTags: ["vegetarian"], priceUsd: 19.0 },
+    sourceMetadata: { posCategory: "COMFORT_PASTA" },
+    conceptIds: [],
+    tagStatus: "untagged",
+  }),
+
   // 7. Untagged Malbec (Walkthrough Step 6 — suggest Red wine + queue missing concept Malbec)
   makeSku({
     merchantId: "m10",

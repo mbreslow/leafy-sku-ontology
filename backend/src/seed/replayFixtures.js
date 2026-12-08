@@ -16,6 +16,23 @@ export const REPLAY_SUGGESTIONS = {
     missingConceptProposals: [],
     promptVersion: "replay-fixture-v1",
   },
+  "sku:m05:CAV-01": {
+    selectedConceptIds: ["mac-and-cheese"],
+    suggestions: [
+      {
+        conceptId: "mac-and-cheese",
+        evidence: {
+          field: "description",
+          value: "Cavatappi in cheddar sauce",
+        },
+        rationale:
+          "Item describes baked cavatappi pasta in cheddar sauce, semantically matching the Mac and cheese concept even without the words 'mac' or 'cheese' in the title.",
+      },
+    ],
+    uncertainty: "low",
+    missingConceptProposals: [],
+    promptVersion: "replay-fixture-v1",
+  },
   "sku:m10:WINE-MAL-750": {
     selectedConceptIds: ["red-wine"],
     suggestions: [

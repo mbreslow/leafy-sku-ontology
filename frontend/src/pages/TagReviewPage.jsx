@@ -1,8 +1,30 @@
-import React, { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, HelpCircle, Sparkles, XCircle } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { AlertTriangle, CheckCircle2, Code2, HelpCircle, Sparkles, XCircle } from "lucide-react";
 import { api } from "../api/client.js";
 import { QueryInspector } from "../components/QueryInspector.jsx";
 import { SkuImage } from "../components/SkuImage.jsx";
+
+function InspectButton({ onClick, title, label }) {
+  return (
+    <button
+      type="button"
+      className="btn btn-sm"
+      title={title}
+      aria-label={title}
+      onClick={onClick}
+      style={{
+        padding: "0.18rem 0.42rem",
+        fontSize: "0.7rem",
+        gap: "0.25rem",
+        display: "inline-flex",
+        alignItems: "center",
+      }}
+    >
+      <Code2 size={12} aria-hidden="true" />
+      {label ? <span>{label}</span> : null}
+    </button>
+  );
+}
 
 export function TagReviewPage({
   concepts,
@@ -17,18 +39,46 @@ export function TagReviewPage({
   const [activeReview, setActiveReview] = useState(null);
   const [draftDecisions, setDraftDecisions] = useState({});
   const [inspector, setInspector] = useState(null);
+  const [queueInspector, setQueueInspector] = useState(null);
+  const [skuInspector, setSkuInspector] = useState(null);
+  const [suggestInspector, setSuggestInspector] = useState(null);
+  const [decisionInspector, setDecisionInspector] = useState(null);
+  const [requestedTab, setRequestedTab] = useState(null);
+  const [tabRequestKey, setTabRequestKey] = useState(0);
+  const inspectorRef = useRef(null);
   const [liveError, setLiveError] = useState(null);
   const [saveBanner, setSaveBanner] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [liveModels, setLiveModels] = useState([]);
+  const [selectedModel, setSelectedModel] = useState("");
+  const [liveModelsError, setLiveModelsError] = useState(null);
+
+  const openInspector = (payload, tab = "mql") => {
+    if (!payload) return;
+    setInspector(payload);
+    setRequestedTab(tab);
+    setTabRequestKey((k) => k + 1);
+    requestAnimationFrame(() => {
+      inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   const loadTaggingState = async () => {
     const res = await api.getTaggingState();
     setState(res);
+    if (res.inspector) setQueueInspector(res.inspector);
     return res;
   };
 
   useEffect(() => {
     loadTaggingState().catch(() => {});
+    api
+      .getLiveModels()
+      .then((res) => {
+        setLiveModels(res.models || []);
+        setSelectedModel(res.defaultModel || "");
+      })
+      .catch((err) => setLiveModelsError(err.message));
   }, []);
 
   useEffect(() => {
@@ -41,6 +91,7 @@ export function TagReviewPage({
       .then((res) => {
         if (!active) return;
         setSkuDetail(res.sku);
+        setSkuInspector(res.inspector);
         setInspector(res.inspector);
       })
       .catch(() => {});
@@ -76,9 +127,11 @@ export function TagReviewPage({
         skuId: selectedSkuId,
         mode: runMode,
         branchConceptId: branchConceptId || null,
+        model: runMode === "live" ? selectedModel || null : null,
       });
       setActiveReview(res.review);
       setSkuDetail((prev) => ({ ...(prev || {}), ...res.sku }));
+      setSuggestInspector(res.inspector);
       setInspector(res.inspector);
       const init = {};
       for (const s of res.review.suggestions || []) {
@@ -114,6 +167,7 @@ export function TagReviewPage({
         decisions: draftDecisions,
       });
       setActiveReview(res.review);
+      setDecisionInspector(res.inspector);
       setInspector(res.inspector);
       const refreshedSku = await api.getSku(res.sku._id);
       setSkuDetail(refreshedSku.sku);
@@ -140,6 +194,7 @@ export function TagReviewPage({
         removeConceptIds: [conceptId],
       });
       setActiveReview(res.review);
+      setDecisionInspector(res.inspector);
       setInspector(res.inspector);
       const refreshedSku = await api.getSku(res.sku._id);
       setSkuDetail(refreshedSku.sku);
@@ -193,9 +248,38 @@ export function TagReviewPage({
                 {mode === "replay"
                   ? "Replay uses saved fixture-authored proposals to demonstrate the review & validation workflow deterministically."
                   : state?.liveLlmConfigured
-                    ? `Live mode invokes server-side model (${state.liveModel}) with bounded <=10 candidates. Errors never fall back silently.`
+                    ? `Live mode invokes server-side model (${selectedModel || "none selected"}) with bounded <=10 candidates. Errors never fall back silently.`
                     : "Server LLM key is unset. Running Live mode will surface an explicit error and offer switching to Replay."}
               </div>
+
+              {mode === "live" && (
+                <div className="field">
+                  <label htmlFor="rev-model">Model (cheapest first)</label>
+                  <select
+                    id="rev-model"
+                    className="select"
+                    value={selectedModel}
+                    onChange={(e) => setSelectedModel(e.target.value)}
+                    disabled={liveModels.length === 0}
+                  >
+                    {liveModels.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.displayName} · ${m.pricePerMTok.input} in / ${m.pricePerMTok.output} out per 1M
+                      </option>
+                    ))}
+                  </select>
+                  {liveModelsError && (
+                    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                      Could not load gateway models: {liveModelsError}
+                    </div>
+                  )}
+                  {!liveModelsError && liveModels.length === 0 && (
+                    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
+                      No live models available (server LLM key may be unset).
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="field">
                 <label htmlFor="rev-branch">Optional Candidate Branch Scope</label>
@@ -220,7 +304,15 @@ export function TagReviewPage({
           <section className="card" aria-label="Reviewable SKUs">
             <div className="card-title">
               <span>Review Queue SKUs</span>
-              <span className="badge badge-muted">{state?.reviewableSkus?.length || 0}</span>
+              <span className="row-wrap" style={{ gap: "0.35rem" }}>
+                <span className="badge badge-muted">{state?.reviewableSkus?.length || 0}</span>
+                {queueInspector ? (
+                  <InspectButton
+                    title="Inspect Review Queue MQL"
+                    onClick={() => openInspector(queueInspector, "mql")}
+                  />
+                ) : null}
+              </span>
             </div>
             <div className="stack-sm">
               {(state?.reviewableSkus || []).map((sku) => (
@@ -297,6 +389,12 @@ export function TagReviewPage({
                   <Sparkles size={16} color="#00ed64" aria-hidden="true" />
                   <span>Incoming SKU Facts</span>
                   <span className="badge badge-muted">{skuDetail._id}</span>
+                  {skuInspector ? (
+                    <InspectButton
+                      title="Inspect SKU lookup MQL"
+                      onClick={() => openInspector(skuInspector, "mql")}
+                    />
+                  ) : null}
                 </span>
                 <button
                   type="button"
@@ -411,6 +509,20 @@ export function TagReviewPage({
                   <span className="badge badge-muted">
                     UNCERTAINTY: {activeReview.uncertainty?.toUpperCase()}
                   </span>
+                  {suggestInspector?.llmCall ? (
+                    <InspectButton
+                      title="Inspect LLM Call prompt & response"
+                      label="LLM"
+                      onClick={() => openInspector(suggestInspector, "llm")}
+                    />
+                  ) : null}
+                  {decisionInspector || suggestInspector ? (
+                    <InspectButton
+                      title="Inspect Review MQL"
+                      label="MQL"
+                      onClick={() => openInspector(decisionInspector || suggestInspector, "mql")}
+                    />
+                  ) : null}
                 </span>
 
                 {activeReview.suggestions?.length > 0 ? (
@@ -427,8 +539,17 @@ export function TagReviewPage({
 
               {/* Bounded retrieved candidates */}
               <div style={{ marginBottom: "0.9rem" }}>
-                <div className="kv-key" style={{ marginBottom: "0.35rem" }}>
-                  Bounded Retrieved Candidates ({activeReview.candidateIds?.length || 0} / max 10)
+                <div className="row-wrap" style={{ marginBottom: "0.35rem", gap: "0.45rem" }}>
+                  <span className="kv-key">
+                    Bounded Retrieved Candidates ({activeReview.candidateIds?.length || 0} / max 10)
+                  </span>
+                  {suggestInspector?.preLlm ? (
+                    <InspectButton
+                      title="Inspect Pre-LLM candidate retrieval & dynamic breadcrumbs"
+                      label="PRE-LLM"
+                      onClick={() => openInspector(suggestInspector, "pre-llm")}
+                    />
+                  ) : null}
                 </div>
                 <div className="row-wrap">
                   {(activeReview.candidatesSummary || []).map((c) => (
@@ -572,6 +693,9 @@ export function TagReviewPage({
       <QueryInspector
         inspector={inspector}
         title="Tagging & Review Transaction Inspector"
+        containerRef={inspectorRef}
+        requestedTab={requestedTab}
+        tabRequestKey={tabRequestKey}
       />
     </div>
   );

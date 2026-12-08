@@ -6,8 +6,17 @@ import {
   createTaggingSuggestion,
   listTaggingState,
 } from "../services/taggingService.js";
+import { isAllowedLiveModel, listLiveModels } from "../services/modelService.js";
 
 const router = Router();
+
+router.get("/models", async (req, res, next) => {
+  try {
+    res.json(await listLiveModels());
+  } catch (err) {
+    next(err);
+  }
+});
 
 router.get("/", async (req, res, next) => {
   try {
@@ -26,17 +35,21 @@ router.get("/", async (req, res, next) => {
 
 router.post("/suggest", async (req, res, next) => {
   try {
-    const db = getDb();
-    const { taxonomyVersion } = getConfig();
-    const { skuId, mode = "replay", branchConceptId = null } = req.body || {};
+    const { skuId, mode = "replay", branchConceptId = null, model = null } = req.body || {};
     if (!skuId || typeof skuId !== "string") {
       return res.status(400).json({ error: "skuId is required." });
     }
+    if (model !== null && (typeof model !== "string" || !(await isAllowedLiveModel(model)))) {
+      return res.status(400).json({ error: `Model '${model}' is not an enabled live model.` });
+    }
+    const db = getDb();
+    const { taxonomyVersion } = getConfig();
     const result = await createTaggingSuggestion(db, {
       skuId,
       mode,
       branchConceptId: branchConceptId || null,
       taxonomyVersion,
+      model: model || null,
     });
     res.status(201).json(result);
   } catch (err) {

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { BookOpen, GitBranch, Layers, Sparkles } from "lucide-react";
+import { BookOpen, Database, GitBranch, Layers, Sparkles } from "lucide-react";
 import { api } from "./api/client.js";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
+import { DocumentModelPage } from "./pages/DocumentModelPage.jsx";
 import { OntologyPage } from "./pages/OntologyPage.jsx";
 import { TagReviewPage } from "./pages/TagReviewPage.jsx";
 
@@ -149,6 +150,16 @@ export default function App() {
               <Sparkles size={15} aria-hidden="true" />
               Tag Review
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={page === "model"}
+              className={`nav-pill ${page === "model" ? "active" : ""}`}
+              onClick={() => setPage("model")}
+            >
+              <Database size={15} aria-hidden="true" />
+              Document Model
+            </button>
           </div>
 
           <div className="header-meta">
@@ -267,6 +278,10 @@ export default function App() {
             onSelectSkuId={setSelectedReviewSkuId}
             onSkuUpdated={loadBootstrap}
           />
+        ) : null}
+
+        {page === "model" ? (
+          <DocumentModelPage meta={meta} treeData={treeData} />
         ) : null}
       </main>
 

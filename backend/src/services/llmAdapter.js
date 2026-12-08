@@ -1,4 +1,13 @@
 import { getConfig } from "../config.js";
+import { loadCatalog } from "./modelService.js";
+
+const modelsWithoutTemperature = new Set();
+
+function shouldOmitTemperature(modelId) {
+  if (modelsWithoutTemperature.has(modelId)) return true;
+  const entry = loadCatalog().models.find((m) => m.gatewayId === modelId);
+  return Boolean(entry?.capabilities?.reasoning);
+}
 
 export class LiveLlmError extends Error {
   constructor(message, { status = 502, code = "LIVE_LLM_ERROR", model = null } = {}) {
@@ -10,15 +19,7 @@ export class LiveLlmError extends Error {
   }
 }
 
-export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcepts }) {
-  const cfg = getConfig();
-  if (!cfg.llm.configured) {
-    throw new LiveLlmError(
-      "Live LLM mode is not configured on the server (LLM_API_KEY / OPENAI_API_KEY is unset). Switch explicitly to Replay mode or configure server credentials.",
-      { status: 503, code: "LLM_NOT_CONFIGURED", model: cfg.llm.model },
-    );
-  }
-
+export function buildLiveLlmRequest({ sku, candidates, taxonomyVersion, allConcepts }) {
   const systemPrompt = [
     "You are a conservative retail SKU taxonomy classifier.",
     "You MUST ONLY select conceptId values from the provided candidate list.",
@@ -54,34 +55,75 @@ export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcept
     validParentIdsSample: allConcepts.slice(0, 25).map((c) => ({ id: c._id, label: c.label })),
   };
 
+  return { systemPrompt, userPayload };
+}
+
+export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcepts, model: requestedModel = null }) {
+  const cfg = getConfig();
+  const model = requestedModel || getConfig().llm.model;
+  if (!cfg.llm.configured) {
+    throw new LiveLlmError(
+      "Live LLM mode is not configured on the server (AI_GATEWAY_API_KEY / LLM_API_KEY / OPENAI_API_KEY is unset). Switch explicitly to Replay mode or configure server credentials.",
+      { status: 503, code: "LLM_NOT_CONFIGURED", model: model },
+    );
+  }
+
+  const { systemPrompt, userPayload } = buildLiveLlmRequest({
+    sku,
+    candidates,
+    taxonomyVersion,
+    allConcepts,
+  });
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), cfg.llm.timeoutMs);
   const started = performance.now();
 
-  try {
-    const response = await fetch(`${cfg.llm.baseUrl}/chat/completions`, {
+  const sendRequest = (includeTemperature) => {
+    const payload = {
+      model,
+      ...(includeTemperature ? { temperature: 0 } : {}),
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: JSON.stringify(userPayload) },
+      ],
+    };
+    return fetch(`${cfg.llm.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${cfg.llm.apiKey}`,
+        "x-api-key": cfg.llm.apiKey,
       },
-      body: JSON.stringify({
-        model: cfg.llm.model,
-        temperature: 0,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: JSON.stringify(userPayload) },
-        ],
-      }),
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
+  };
+
+  try {
+    let includeTemperature = !shouldOmitTemperature(model);
+    let response = await sendRequest(includeTemperature);
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => "");
+      if (response.status === 400 && includeTemperature && /temperature/i.test(errBody)) {
+        modelsWithoutTemperature.add(model);
+        includeTemperature = false;
+        response = await sendRequest(false);
+      } else {
+        throw new LiveLlmError(
+          `Live LLM endpoint returned HTTP ${response.status}: ${errBody.slice(0, 200)}`,
+          { status: 502, code: "LLM_HTTP_ERROR", model: model },
+        );
+      }
+    }
 
     if (!response.ok) {
       const errBody = await response.text().catch(() => "");
       throw new LiveLlmError(
         `Live LLM endpoint returned HTTP ${response.status}: ${errBody.slice(0, 200)}`,
-        { status: 502, code: "LLM_HTTP_ERROR", model: cfg.llm.model },
+        { status: 502, code: "LLM_HTTP_ERROR", model: model },
       );
     }
 
@@ -91,7 +133,7 @@ export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcept
       throw new LiveLlmError("Live LLM response missing JSON message content.", {
         status: 502,
         code: "LLM_EMPTY_RESPONSE",
-        model: cfg.llm.model,
+        model: model,
       });
     }
 
@@ -102,16 +144,28 @@ export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcept
       throw new LiveLlmError("Live LLM returned non-JSON content.", {
         status: 502,
         code: "LLM_INVALID_JSON",
-        model: cfg.llm.model,
+        model: model,
       });
     }
 
+    const latencyMs = Number((performance.now() - started).toFixed(2));
     return {
       output: parsed,
       modelInfo: {
-        model: data.model || cfg.llm.model,
+        model: data.model || model,
         promptVersion: "live-prompt-v1",
-        latencyMs: Number((performance.now() - started).toFixed(2)),
+        latencyMs,
+      },
+      llmCall: {
+        executed: true,
+        endpoint: `${cfg.llm.baseUrl}/chat/completions`,
+        model: data.model || model,
+        temperature: includeTemperature ? 0 : null,
+        responseFormat: { type: "json_object" },
+        latencyMs,
+        systemPrompt,
+        userPayload,
+        response: parsed,
       },
     };
   } catch (err) {
@@ -120,13 +174,13 @@ export async function callLiveLlm({ sku, candidates, taxonomyVersion, allConcept
       throw new LiveLlmError(`Live LLM request timed out after ${cfg.llm.timeoutMs} ms.`, {
         status: 504,
         code: "LLM_TIMEOUT",
-        model: cfg.llm.model,
+        model: model,
       });
     }
     throw new LiveLlmError(`Live LLM call failed: ${err.message}`, {
       status: 502,
       code: "LLM_NETWORK_ERROR",
-      model: cfg.llm.model,
+      model: model,
     });
   } finally {
     clearTimeout(timer);

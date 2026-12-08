@@ -7,3 +7,5 @@ frontend/dist/
 dist/
 *.log
 .DS_Store
+
+scratch/

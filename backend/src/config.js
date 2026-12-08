@@ -15,7 +15,12 @@ export function getConfig() {
   if (!uri && fs.existsSync(LOCAL_MONGO_URI_FILE)) {
     uri = fs.readFileSync(LOCAL_MONGO_URI_FILE, "utf8").trim();
   }
-  const llmApiKey = (process.env.LLM_API_KEY || process.env.OPENAI_API_KEY || "").trim();
+  const llmApiKey = (
+    process.env.AI_GATEWAY_API_KEY ||
+    process.env.LLM_API_KEY ||
+    process.env.OPENAI_API_KEY ||
+    ""
+  ).trim();
   return {
     mongoUri: uri,
     dbName: (process.env.MONGODB_DB_NAME || "leafy_sku_ontology_mvp").trim(),
@@ -24,7 +29,9 @@ export function getConfig() {
     reviewerIdentity: (process.env.REVIEWER_IDENTITY || "demo-curator").trim(),
     llm: {
       apiKey: llmApiKey,
-      baseUrl: (process.env.LLM_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, ""),
+      baseUrl: (
+        process.env.LLM_BASE_URL || "https://ai-gateway.corp.mongodb.com/openai/v1"
+      ).replace(/\/+$/, ""),
       model: (process.env.LLM_MODEL || "gpt-4o-mini").trim(),
       timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 15000),
       configured: Boolean(llmApiKey),

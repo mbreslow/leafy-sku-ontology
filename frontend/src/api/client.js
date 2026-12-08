@@ -34,10 +34,11 @@ export const api = {
       )}&hops=${hops}&includeLateral=${includeLateral}`,
     ),
   getTaggingState: () => request("/api/tagging"),
-  suggestTags: ({ skuId, mode = "replay", branchConceptId = null }) =>
+  getLiveModels: () => request("/api/tagging/models"),
+  suggestTags: ({ skuId, mode = "replay", branchConceptId = null, model = null }) =>
     request("/api/tagging/suggest", {
       method: "POST",
-      body: JSON.stringify({ skuId, mode, branchConceptId }),
+      body: JSON.stringify({ skuId, mode, branchConceptId, model }),
     }),
   submitDecision: (reviewId, { decisions, removeConceptIds = [] }) =>
     request(`/api/tagging/${encodeURIComponent(reviewId)}/decision`, {
