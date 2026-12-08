@@ -50,6 +50,9 @@ cp .env.example .env
 npm run indexes
 npm run reset
 
+# Generate committed catalog once with GPT-6 Luna (requires LLM_API_KEY)
+npm run catalog:generate -- --target 3200 --replace
+
 # 4. Run full automated suite (seed validators, all 6 walkthrough steps, explain checks)
 npm test
 
@@ -80,3 +83,20 @@ Use the **Walkthrough** bar at the top of the UI to jump directly to each step:
 - Synthetic merchants/SKUs and curated `demo-v1` ontology (`<= 100` concepts); single-parent hierarchy only.
 - No automated cross-merchant entity resolution, vector/hybrid search cluster, or taxonomy-publishing workflow for queued missing concepts.
 - Seed/reset/index commands are local CLI scripts rather than exposed HTTP endpoints; no authentication/multi-tenancy layer for public hosting.
+
+## One-shot catalog generation
+
+`npm run catalog:generate` is the only command that calls the LLM (`gpt-6-luna` by default). It writes validated SKUs to `backend/src/seed/generatedSkus.json`, which is committed and loaded by `npm run seed` / `npm run reset` completely offline.
+
+```bash
+# Preview the batch plan without calling the LLM
+npm run catalog:generate -- --target 3200 --replace --dry-run
+
+# Regenerate the full committed catalog (~3,200 SKUs across 40 merchants)
+npm run catalog:generate -- --target 3200 --replace
+
+# Append 200 additional SKUs later
+npm run catalog:generate -- --add 200 --append
+```
+
+Every generated SKU is validated against `taxonomy_nodes` and `validateOntologyIntegrity` before writing, and core walkthrough fixtures are never overwritten.

@@ -28,8 +28,8 @@ const jazzSubtree = computeDescendants("jazz", 6);
 
 export const EXPECTED_MANIFEST = {
   counts: {
-    merchants: 16,
-    skus: 320,
+    merchants: 40,
+    skus: SEED_SKUS.length,
     minConcepts: 25,
     maxConcepts: 100,
     maxHierarchyDepth: 6,

@@ -8,6 +8,7 @@
     "db": "node backend/src/scripts/db.js",
     "indexes": "node backend/src/scripts/indexes.js",
     "seed": "node backend/src/scripts/seed.js",
+    "catalog:generate": "node backend/src/scripts/generateCatalog.js",
     "reset": "node backend/src/scripts/reset.js",
     "bench": "node backend/src/scripts/bench.js",
     "test": "node --test backend/tests/runTests.js",

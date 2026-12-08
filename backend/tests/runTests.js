@@ -25,6 +25,20 @@ async function api(path, options = {}) {
   return { status: res.status, body };
 }
 
+async function fetchAllSkuPages(baseQuery) {
+  let cursor = null;
+  const items = [];
+  do {
+    const sep = baseQuery.includes("?") ? "&" : "?";
+    const url = `${baseQuery}${sep}limit=50${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`;
+    const res = await api(url);
+    assert.equal(res.status, 200);
+    items.push(...res.body.items);
+    cursor = res.body.nextCursor;
+  } while (cursor);
+  return items;
+}
+
 // Atlas Search and Vector Search lag document writes. After a reseed, wait until the
 // indexes reflect the freshly inserted SKUs so search assertions are deterministic.
 async function waitForSearchSync() {
@@ -279,8 +293,8 @@ describe("Walkthrough & Semantic Query Acceptance Tests", () => {
       step4.expectedLateralNeighbors,
     );
 
-    const salmonSkus = await api("/api/skus?conceptId=salmon&includeDescendants=true&hops=6&limit=50");
-    const salmonIds = salmonSkus.body.items.map((s) => s._id).sort();
+    const salmonItems = await fetchAllSkuPages("/api/skus?conceptId=salmon&includeDescendants=true&hops=6");
+    const salmonIds = salmonItems.map((s) => s._id).sort();
     assert.deepEqual(salmonIds, step4.descendantIds);
     for (const mustId of step4.mustIncludeIds) {
       assert.ok(salmonIds.includes(mustId));
@@ -290,8 +304,8 @@ describe("Walkthrough & Semantic Query Acceptance Tests", () => {
     }
 
     // Preparation metadata differs across grilled and baked salmon
-    const grilled = salmonSkus.body.items.find((s) => s._id === "sku:m01:SAL-GRL");
-    const baked = salmonSkus.body.items.find((s) => s._id === "sku:m04:SAL-BAK");
+    const grilled = salmonItems.find((s) => s._id === "sku:m01:SAL-GRL");
+    const baked = salmonItems.find((s) => s._id === "sku:m04:SAL-BAK");
     assert.equal(grilled.attributes.preparation, "grilled");
     assert.equal(baked.attributes.preparation, "baked");
   });
@@ -350,26 +364,26 @@ describe("Walkthrough & Semantic Query Acceptance Tests", () => {
     const sem = EXPECTED_MANIFEST.semanticExamples;
 
     // Bodega USB-C cable under charging-cables
-    const cableRes = await api("/api/skus?conceptId=charging-cables&includeDescendants=false");
-    assert.ok(cableRes.body.items.some((s) => s._id === sem.bodegaElectronicsSkuId));
+    const cableItems = await fetchAllSkuPages("/api/skus?conceptId=charging-cables&includeDescendants=false");
+    assert.ok(cableItems.some((s) => s._id === sem.bodegaElectronicsSkuId));
 
     // Broadway musicals
-    const bwayMusicals = await api("/api/skus?conceptId=musical&includeDescendants=true&theaterCircuit=broadway");
+    const bwayMusicals = await fetchAllSkuPages("/api/skus?conceptId=musical&includeDescendants=true&theaterCircuit=broadway");
     assert.deepEqual(
-      bwayMusicals.body.items.map((s) => s._id).sort(),
+      bwayMusicals.map((s) => s._id).sort(),
       sem.experiences.broadwayMusicals.positiveIds,
     );
 
     // Off-Broadway comedy plays exclude stand-up
-    const offBwayCom = await api("/api/skus?conceptId=play&includeDescendants=true&theaterCircuit=off-broadway&genre=comedy");
+    const offBwayCom = await fetchAllSkuPages("/api/skus?conceptId=play&includeDescendants=true&theaterCircuit=off-broadway&genre=comedy");
     assert.deepEqual(
-      offBwayCom.body.items.map((s) => s._id).sort(),
+      offBwayCom.map((s) => s._id).sort(),
       sem.experiences.offBroadwayComedyPlays.positiveIds,
     );
 
     // Live jazz includes bebop and excludes blues
-    const jazz = await api("/api/skus?conceptId=jazz&includeDescendants=true");
-    const jazzIds = jazz.body.items.map((s) => s._id).sort();
+    const jazzItems = await fetchAllSkuPages("/api/skus?conceptId=jazz&includeDescendants=true");
+    const jazzIds = jazzItems.map((s) => s._id).sort();
     assert.deepEqual(jazzIds, sem.experiences.liveJazz.positiveIds);
     for (const neg of sem.experiences.liveJazz.negativeIds) {
       assert.ok(!jazzIds.includes(neg));

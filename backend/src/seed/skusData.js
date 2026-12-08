@@ -1,7 +1,11 @@
 import { MERCHANT_MAP } from "./merchantsData.js";
 import { TAXONOMY_VERSION } from "./taxonomyData.js";
+import fs from "node:fs";
 
 const UPDATED_AT = "2026-12-07T00:00:00Z";
+const GENERATED_SKUS = JSON.parse(
+  fs.readFileSync(new URL("./generatedSkus.json", import.meta.url), "utf8"),
+);
 
 function makeSku({
   merchantId,
@@ -39,7 +43,7 @@ function makeSku({
 }
 
 // Core authored proof fixtures from Spec Section 4
-const CORE_FIXTURES = [
+export const CORE_FIXTURES = [
   // 1. Same Heineken 330 mL bottle at 3 merchants
   makeSku({
     merchantId: "m01",
@@ -714,6 +718,9 @@ function getVerticalKey(merchantType) {
 }
 
 export function buildAllSeedSkus() {
+  if (GENERATED_SKUS.length > 0) {
+    return [...CORE_FIXTURES, ...GENERATED_SKUS];
+  }
   const skus = [...CORE_FIXTURES];
   const perMerchantCounts = new Map();
   for (const s of skus) {
