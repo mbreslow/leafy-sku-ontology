@@ -1,36 +1,24 @@
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Code2, GitBranch, Layers, RotateCcw, Search } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { ArrowRight, CheckCircle2, GitBranch, Layers, RotateCcw, Search } from "lucide-react";
 import { api } from "../api/client.js";
-import { QueryInspector } from "../components/QueryInspector.jsx";
+import { QueryTimeTrigger } from "../components/QueryInspector.jsx";
 import { SkuImage } from "../components/SkuImage.jsx";
-
-function InspectButton({ onClick, title, label = "MQL" }) {
-  return (
-    <button
-      type="button"
-      className="btn btn-sm"
-      title={title}
-      aria-label={title}
-      onClick={onClick}
-      style={{
-        padding: "0.18rem 0.42rem",
-        fontSize: "0.7rem",
-        gap: "0.25rem",
-        display: "inline-flex",
-        alignItems: "center",
-      }}
-    >
-      <Code2 size={12} aria-hidden="true" />
-      {label ? <span>{label}</span> : null}
-    </button>
-  );
-}
 
 const MODE_LABELS = {
   browse: "browse",
   keyword: "keyword search",
   semantic: "semantic search",
 };
+
+const ONTOLOGY_LEVEL_STYLES = [
+  { background: "rgba(0, 237, 100, 0.14)", borderColor: "rgba(0, 237, 100, 0.45)", color: "#00ed64" },
+  { background: "rgba(6, 182, 212, 0.14)", borderColor: "rgba(6, 182, 212, 0.45)", color: "#22d3ee" },
+  { background: "rgba(96, 165, 250, 0.14)", borderColor: "rgba(96, 165, 250, 0.45)", color: "#60a5fa" },
+  { background: "rgba(167, 139, 250, 0.14)", borderColor: "rgba(167, 139, 250, 0.45)", color: "#c4b5fd" },
+  { background: "rgba(251, 191, 36, 0.14)", borderColor: "rgba(251, 191, 36, 0.45)", color: "#fcd34d" },
+  { background: "rgba(251, 113, 133, 0.14)", borderColor: "rgba(251, 113, 133, 0.45)", color: "#fda4af" },
+  { background: "rgba(45, 212, 191, 0.14)", borderColor: "rgba(45, 212, 191, 0.45)", color: "#5eead4" },
+];
 
 // Dropdown options come from the server's facet buckets (counts reflect the other active filters).
 // The selected value is kept even when its count is zero, so the control stays in sync.
@@ -62,25 +50,23 @@ export function CatalogPage({
   const [selectedSkuId, setSelectedSkuId] = useState(null);
   const [selectedDetail, setSelectedDetail] = useState(null);
   const [skuDetailInspector, setSkuDetailInspector] = useState(null);
-  const [activeInspector, setActiveInspector] = useState(null);
-  const [inspectorTitle, setInspectorTitle] = useState(
-    "Catalog Query Inspector (Sanitized MQL + $graphLookup + Evidence Paths)",
-  );
-  const [requestedTab, setRequestedTab] = useState(null);
-  const [tabRequestKey, setTabRequestKey] = useState(0);
-  const inspectorRef = useRef(null);
   const [cursorHistory, setCursorHistory] = useState([]);
 
-  const openInspector = (payload, title) => {
-    if (!payload) return;
-    setActiveInspector(payload);
-    if (title) setInspectorTitle(title);
-    setRequestedTab("mql");
-    setTabRequestKey((k) => k + 1);
-    requestAnimationFrame(() => {
-      inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
+  const facetInspector = useMemo(
+    () =>
+      data?.inspector
+        ? {
+            ...data.inspector,
+            operation: "querySkuFacets",
+            explain: data.inspector.facetExplain || null,
+            executionTimeMillis:
+              typeof data.inspector.facetExplain?.executionTimeMillis === "number"
+                ? data.inspector.facetExplain.executionTimeMillis
+                : data.inspector.executionTimeMillis,
+          }
+        : null,
+    [data?.inspector],
+  );
 
   useEffect(() => {
     let active = true;
@@ -108,10 +94,6 @@ export function CatalogPage({
       .then((res) => {
         if (!active) return;
         setData(res);
-        if (res.inspector) {
-          setActiveInspector(res.inspector);
-          setInspectorTitle("Catalog Query Inspector (Sanitized MQL + $graphLookup + Evidence Paths)");
-        }
         const firstId = res.items?.[0]?._id || null;
         setSelectedSkuId((prev) =>
           prev && res.items?.some((item) => item._id === prev) ? prev : firstId,
@@ -205,17 +187,12 @@ export function CatalogPage({
             <span>Merchant SKU Catalog</span>
           </span>
           <div className="row-wrap">
-            {data?.inspector ? (
-              <InspectButton
-                title="Inspect Facet & Expansion MQL"
-                onClick={() =>
-                  openInspector(
-                    { ...data.inspector, operation: "querySkuFacets" },
-                    "Facet & Category Expansion MQL",
-                  )
-                }
-              />
-            ) : null}
+            <QueryTimeTrigger
+              inspector={facetInspector}
+              title="Facet & Category Expansion MQL"
+              label="Facets"
+              triggerId="catalog-facets"
+            />
             <button type="button" className="btn btn-sm" onClick={clearFilters}>
               <RotateCcw size={13} />
               Reset Filters
@@ -485,9 +462,6 @@ export function CatalogPage({
                   <span className="badge badge-accepted">
                     {data.returnedCount} of {data.totalCount} total
                   </span>
-                  {data.inspector?.elapsedMs !== undefined ? (
-                    <span className="badge badge-muted">{data.inspector.elapsedMs} ms</span>
-                  ) : null}
                   {data.truncated ? (
                     <span className="badge badge-proposed">PARTIAL / TRUNCATED</span>
                   ) : null}
@@ -496,17 +470,11 @@ export function CatalogPage({
             </span>
 
             <div className="row-wrap">
-              {data?.inspector ? (
-                <InspectButton
-                  title="Inspect Matching SKUs MQL"
-                  onClick={() =>
-                    openInspector(
-                      data.inspector,
-                      "Matching Merchant SKUs MQL",
-                    )
-                  }
-                />
-              ) : null}
+              <QueryTimeTrigger
+                inspector={data?.inspector}
+                title="Matching Merchant SKUs MQL"
+                triggerId="catalog-results"
+              />
               <button
                 type="button"
                 className="btn btn-sm"
@@ -621,14 +589,11 @@ export function CatalogPage({
               <span>Merchant SKU Detail</span>
             </span>
             <div className="row-wrap">
-              {skuDetailInspector ? (
-                <InspectButton
-                  title="Inspect SKU Detail MQL"
-                  onClick={() =>
-                    openInspector(skuDetailInspector, `Merchant SKU Detail MQL (${activeSku?._id || ""})`)
-                  }
-                />
-              ) : null}
+              <QueryTimeTrigger
+                inspector={skuDetailInspector}
+                title={`Merchant SKU Detail MQL (${activeSku?._id || ""})`}
+                triggerId="catalog-sku-detail"
+              />
               {activeSku ? <span className="badge badge-muted">{activeSku._id}</span> : null}
             </div>
           </div>
@@ -668,8 +633,23 @@ export function CatalogPage({
                 <div className="kv-key" style={{ marginBottom: "0.35rem" }}>
                   Canonical Product Reference (Explicit Fixture Mapping)
                 </div>
-                <div className="callout mono" style={{ fontSize: "0.78rem" }}>
-                  {activeSku.canonicalProductId || "null — distinct merchant offering"}
+                <div className="callout" style={{ fontSize: "0.78rem" }}>
+                  {activeSku.canonicalProductId ? (
+                    <button
+                      type="button"
+                      className="badge badge-inherited mono"
+                      style={{ cursor: "pointer", fontSize: "0.76rem", padding: "0.28rem 0.55rem" }}
+                      title="Click to filter catalog SKUs by this canonical product ID"
+                      onClick={() => {
+                        updateFilter({ canonicalProductId: activeSku.canonicalProductId });
+                        setSelectedSkuId(null);
+                      }}
+                    >
+                      {activeSku.canonicalProductId}
+                    </button>
+                  ) : (
+                    <span className="mono">null — distinct merchant offering</span>
+                  )}
                 </div>
               </div>
 
@@ -684,30 +664,57 @@ export function CatalogPage({
                 ) : (
                   <div className="stack-sm">
                     {activeSku.resolvedTags.map((tag) => (
-                      <div
-                        key={tag.conceptId}
-                        className="callout callout-ok"
-                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}
-                      >
-                        <div>
+                      <div key={tag.conceptId} className="callout callout-ok stack-sm" style={{ gap: "0.45rem" }}>
+                        <div className="row-wrap" style={{ justifyContent: "space-between", alignItems: "center" }}>
                           <div style={{ fontWeight: 700, color: "var(--text-pri)" }}>
                             {tag.label}{" "}
                             <span className="mono" style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>
                               ({tag.conceptId})
                             </span>
                           </div>
-                          <div className="mono" style={{ fontSize: "0.72rem", color: "var(--accent)" }}>
-                            {tag.breadcrumb.map((b) => b.label).join(" → ")}
-                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            style={{ padding: "0.16rem 0.45rem", fontSize: "0.7rem", gap: "0.25rem" }}
+                            onClick={() => onOpenOntology(tag.conceptId)}
+                          >
+                            <GitBranch size={11} />
+                            Ontology
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          onClick={() => onOpenOntology(tag.conceptId)}
-                        >
-                          <GitBranch size={13} />
-                          Ontology
-                        </button>
+                        <div className="row-wrap" style={{ gap: "0.3rem", alignItems: "center" }}>
+                          {tag.breadcrumb.map((b, idx) => {
+                            const levelStyle = ONTOLOGY_LEVEL_STYLES[idx % ONTOLOGY_LEVEL_STYLES.length];
+                            return (
+                              <React.Fragment key={b.id}>
+                                {idx > 0 ? (
+                                  <span className="mono" style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
+                                    →
+                                  </span>
+                                ) : null}
+                                <button
+                                  type="button"
+                                  className="badge mono"
+                                  style={{
+                                    cursor: "pointer",
+                                    border: `1px solid ${levelStyle.borderColor}`,
+                                    background: levelStyle.background,
+                                    color: levelStyle.color,
+                                    fontSize: "0.72rem",
+                                    padding: "0.2rem 0.48rem",
+                                  }}
+                                  title={`Level ${idx + 1} — click to filter SKUs by ${b.label}`}
+                                  onClick={() => {
+                                    updateFilter({ conceptId: b.id, includeDescendants: true });
+                                    setSelectedSkuId(null);
+                                  }}
+                                >
+                                  {b.label}
+                                </button>
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -760,14 +767,6 @@ export function CatalogPage({
           )}
         </aside>
       </div>
-
-      <QueryInspector
-        inspector={activeInspector || data?.inspector}
-        title={inspectorTitle}
-        containerRef={inspectorRef}
-        requestedTab={requestedTab}
-        tabRequestKey={tabRequestKey}
-      />
     </div>
   );
 }

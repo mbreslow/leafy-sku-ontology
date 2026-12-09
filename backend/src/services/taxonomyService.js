@@ -1,4 +1,5 @@
 import { sanitizeInspector } from "../db/client.js";
+import { explainAggregate, explainFind } from "../db/explain.js";
 import { MAX_HIERARCHY_DEPTH, MAX_ONTOLOGY_NODES } from "../db/schema.js";
 
 const DB_TIME_LIMIT_MS = 2000;
@@ -134,6 +135,9 @@ export async function getTaxonomyTree(db, taxonomyVersion) {
     }
   }
 
+  const explain = await explainFind(db, "taxonomy_nodes", nodesFilter, {
+    maxTimeMS: DB_TIME_LIMIT_MS,
+  });
   const elapsedMs = Number((performance.now() - started).toFixed(2));
   return {
     taxonomyVersion,
@@ -150,6 +154,8 @@ export async function getTaxonomyTree(db, taxonomyVersion) {
       ],
       limits: { maxNodes: MAX_ONTOLOGY_NODES, dbTimeLimitMs: DB_TIME_LIMIT_MS },
       elapsedMs,
+      executionTimeMillis: explain?.executionTimeMillis ?? null,
+      explain,
     }),
   };
 }
@@ -260,6 +266,17 @@ export async function expandConcept(
     }));
   }
 
+  const explain = executedPipeline
+    ? await explainAggregate(db, "taxonomy_nodes", executedPipeline, {
+        maxTimeMS: DB_TIME_LIMIT_MS,
+      })
+    : await explainFind(
+        db,
+        "taxonomy_nodes",
+        { _id: conceptId, taxonomyVersion },
+        { limit: 1, maxTimeMS: DB_TIME_LIMIT_MS },
+      );
+
   const elapsedMs = Number((performance.now() - started).toFixed(2));
 
   return {
@@ -298,6 +315,8 @@ export async function expandConcept(
       limits: { maxHops: MAX_HIERARCHY_DEPTH, maxNodes: MAX_ONTOLOGY_NODES, dbTimeLimitMs: DB_TIME_LIMIT_MS },
       truncated,
       elapsedMs,
+      executionTimeMillis: explain?.executionTimeMillis ?? null,
+      explain,
     }),
   };
 }
@@ -384,10 +403,15 @@ export async function getConceptDetail(db, conceptId, taxonomyVersion) {
     includeLateral: false,
     taxonomyVersion,
   });
-  const subtreeSkuCount = await db.collection("merchant_skus").countDocuments({
-    taxonomyVersion,
-    conceptIds: { $in: descExpansion.hierarchyConceptIds },
-  });
+  const [subtreeSkuCount, explain] = await Promise.all([
+    db.collection("merchant_skus").countDocuments({
+      taxonomyVersion,
+      conceptIds: { $in: descExpansion.hierarchyConceptIds },
+    }),
+    explainAggregate(db, "taxonomy_nodes", ancestorPipeline, {
+      maxTimeMS: DB_TIME_LIMIT_MS,
+    }),
+  ]);
 
   const elapsedMs = Number((performance.now() - started).toFixed(2));
 
@@ -414,6 +438,8 @@ export async function getConceptDetail(db, conceptId, taxonomyVersion) {
       consultedConceptIds: [conceptId, ...ancestorIds, ...childIds],
       lateralNeighborIds,
       elapsedMs,
+      executionTimeMillis: explain?.executionTimeMillis ?? null,
+      explain,
     }),
   };
 }
@@ -436,4 +462,94 @@ export async function resolveBreadcrumbsForConceptIds(db, conceptIds, taxonomyVe
     out[cid] = chain.map((id) => ({ id, label: labelMap.get(id) || id }));
   }
   return out;
+}
+
+export function slugifyConceptId(label) {
+  return String(label || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export async function createConceptNode(
+  db,
+  { conceptId, label, parentId = null, description = "", synonyms = [], taxonomyVersion, session = null },
+) {
+  const sessionOpt = session ? { session } : {};
+  const cleanLabel = String(label || "").trim();
+  if (!cleanLabel) {
+    const err = new Error("Concept label is required.");
+    err.status = 400;
+    throw err;
+  }
+
+  const cleanId = slugifyConceptId(conceptId || cleanLabel);
+  if (!cleanId) {
+    const err = new Error("Concept ID must contain alphanumeric characters.");
+    err.status = 400;
+    throw err;
+  }
+
+  const existingNode = await db
+    .collection("taxonomy_nodes")
+    .findOne({ _id: cleanId, taxonomyVersion }, sessionOpt);
+
+  if (existingNode) {
+    const err = new Error(`Concept '${cleanId}' already exists in taxonomy.`);
+    err.status = 409;
+    throw err;
+  }
+
+  let edgeDoc = null;
+  if (parentId) {
+    const parentNode = await db
+      .collection("taxonomy_nodes")
+      .findOne({ _id: parentId, taxonomyVersion }, sessionOpt);
+    if (!parentNode) {
+      const err = new Error(`Parent concept '${parentId}' not found.`);
+      err.status = 404;
+      throw err;
+    }
+
+    const parentEdges = await db
+      .collection("taxonomy_edges")
+      .find({ taxonomyVersion, relationshipType: "parent-child" }, sessionOpt)
+      .toArray();
+    const parentDepth = buildAncestorChain(parentId, parentEdges).length;
+    if (parentDepth + 1 > MAX_HIERARCHY_DEPTH) {
+      const err = new Error(
+        `Adding child under '${parentId}' would exceed max hierarchy depth of ${MAX_HIERARCHY_DEPTH} edges.`,
+      );
+      err.status = 400;
+      throw err;
+    }
+
+    edgeDoc = {
+      _id: `edge:parent:${parentId}:${cleanId}`,
+      sourceID: parentId,
+      targetID: cleanId,
+      relationshipType: "parent-child",
+      taxonomyVersion,
+    };
+  }
+
+  const cleanSynonyms = Array.isArray(synonyms)
+    ? [...new Set(synonyms.map((s) => String(s).trim()).filter(Boolean))]
+    : [];
+
+  const nodeDoc = {
+    _id: cleanId,
+    label: cleanLabel,
+    synonyms: cleanSynonyms,
+    description: String(description || "").trim() || `${cleanLabel} concept.`,
+    taxonomyVersion,
+  };
+
+  await db.collection("taxonomy_nodes").insertOne(nodeDoc, sessionOpt);
+  if (edgeDoc) {
+    await db.collection("taxonomy_edges").insertOne(edgeDoc, sessionOpt);
+  }
+
+  return { node: nodeDoc, edge: edgeDoc };
 }

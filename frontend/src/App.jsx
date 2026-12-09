@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BookOpen, Database, GitBranch, Layers, Sparkles } from "lucide-react";
 import { api } from "./api/client.js";
+import { QueryInspectorDrawer, QueryInspectorProvider } from "./components/QueryInspector.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
 import { DocumentModelPage } from "./pages/DocumentModelPage.jsx";
 import { OntologyPage } from "./pages/OntologyPage.jsx";
@@ -94,7 +95,8 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
+    <QueryInspectorProvider>
+      <div className="app-shell">
       <nav className="top-nav" aria-label="Primary navigation">
         <div className="nav-inner">
           <div
@@ -261,6 +263,7 @@ export default function App() {
             onSelectConcept={setSelectedConceptId}
             includeLateral={includeLateral}
             onToggleLateral={setIncludeLateral}
+            onOntologyUpdated={loadBootstrap}
             onFilterCatalogByConcept={(conceptId) => {
               setFilters({
                 ...DEFAULT_FILTERS,
@@ -277,9 +280,14 @@ export default function App() {
         {page === "tagging" ? (
           <TagReviewPage
             concepts={concepts}
+            canonicalProductIds={meta?.canonicalProductIds || []}
             selectedSkuId={selectedReviewSkuId}
             onSelectSkuId={setSelectedReviewSkuId}
             onSkuUpdated={loadBootstrap}
+            onOpenOntology={(conceptId) => {
+              setSelectedConceptId(conceptId);
+              setPage("ontology");
+            }}
           />
         ) : null}
 
@@ -291,6 +299,8 @@ export default function App() {
       <footer className="app-footer">
         leafy SKU Ontology MVP · Single MongoDB Database (`merchant_skus`, `taxonomy_nodes`, `taxonomy_edges`, `tagging_reviews`) · Deterministic `$graphLookup` + Human-Reviewed Tagging
       </footer>
-    </div>
+      <QueryInspectorDrawer />
+      </div>
+    </QueryInspectorProvider>
   );
 }
