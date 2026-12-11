@@ -1,5 +1,5 @@
 {
-  "source": "https://grove.aix.prod.corp.mongodb.com/catalog",
+  "source": "local-model-catalog",
   "capturedAt": "2026-12-08",
   "units": {
     "pricePerMTok": "USD per 1M tokens",

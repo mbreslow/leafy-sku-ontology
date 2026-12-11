@@ -565,6 +565,38 @@ describe("Tagging & Missing-Concept Workflow Tests", () => {
     assert.equal(hsSuggest.body.review.uncertainty, "high");
     assert.ok(hsSuggest.body.review.abstainedReason);
   });
+
+  test("GET /api/tagging/models returns local cached models and defaults to LLM_MODEL without gateway access", async () => {
+    const prevModel = process.env.LLM_MODEL;
+    const prevBaseUrl = process.env.LLM_BASE_URL;
+    try {
+      delete process.env.LLM_BASE_URL;
+      delete process.env.LLM_MODEL;
+
+      const defaultRes = await api("/api/tagging/models");
+      assert.equal(defaultRes.status, 200);
+      assert.equal(defaultRes.body.defaultModel, "gpt-4o-mini");
+      assert.ok(defaultRes.body.models.length > 1, "Expected cached catalog models");
+      assert.ok(
+        defaultRes.body.models.some((m) => m.id === "gpt-4o-mini"),
+        "Expected default LLM_MODEL to be present in models list",
+      );
+
+      process.env.LLM_MODEL = "custom-local-model";
+      const customRes = await api("/api/tagging/models");
+      assert.equal(customRes.status, 200);
+      assert.equal(customRes.body.defaultModel, "custom-local-model");
+      assert.ok(
+        customRes.body.models.some((m) => m.id === "custom-local-model"),
+        "Expected custom LLM_MODEL to be synthesized into models list",
+      );
+    } finally {
+      if (prevModel === undefined) delete process.env.LLM_MODEL;
+      else process.env.LLM_MODEL = prevModel;
+      if (prevBaseUrl === undefined) delete process.env.LLM_BASE_URL;
+      else process.env.LLM_BASE_URL = prevBaseUrl;
+    }
+  });
 });
 
 // Expected facet buckets computed directly from the seed data (independent of the query path).

@@ -378,18 +378,20 @@ export function TagReviewPage({
                   >
                     {liveModels.map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.displayName} · ${m.pricePerMTok.input} in / ${m.pricePerMTok.output} out per 1M
+                        {m.pricePerMTok
+                          ? `${m.displayName} · $${m.pricePerMTok.input} in / $${m.pricePerMTok.output} out per 1M`
+                          : `${m.displayName} (default)`}
                       </option>
                     ))}
                   </select>
                   {liveModelsError && (
                     <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                      Could not load gateway models: {liveModelsError}
+                      Could not load model list: {liveModelsError}
                     </div>
                   )}
                   {!liveModelsError && liveModels.length === 0 && (
                     <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                      No live models available (server LLM key may be unset).
+                      No models available.
                     </div>
                   )}
                 </div>
