@@ -1,10 +1,11 @@
+import { getConfig } from "../config.js";
 import { sanitizeInspector } from "../db/client.js";
 import { explainAggregate, explainFind } from "../db/explain.js";
 import { MAX_CATALOG_PAGE_SIZE, MAX_HIERARCHY_DEPTH, MAX_ONTOLOGY_NODES } from "../db/schema.js";
 import { MERCHANTS } from "../seed/merchantsData.js";
 import { clampHops, expandConcept, resolveBreadcrumbsForConceptIds } from "./taxonomyService.js";
 
-const DB_TIME_LIMIT_MS = 2000;
+const DB_TIME_LIMIT_MS = getConfig().dbTimeLimitMs;
 const SKU_COLLECTION = "merchant_skus";
 export const SKU_TEXT_INDEX = "sku_search";
 export const SKU_VECTOR_INDEX = "sku_vector_search";

@@ -27,6 +27,7 @@ export function getConfig() {
     port: Number(process.env.PORT || 3005),
     taxonomyVersion: (process.env.TAXONOMY_VERSION || "demo-v1").trim(),
     reviewerIdentity: (process.env.REVIEWER_IDENTITY || "demo-curator").trim(),
+    dbTimeLimitMs: Number(process.env.DB_TIME_LIMIT_MS) || 5000,
     llm: {
       apiKey: llmApiKey,
       baseUrl: (
