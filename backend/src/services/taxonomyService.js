@@ -1,8 +1,9 @@
+import { getConfig } from "../config.js";
 import { sanitizeInspector } from "../db/client.js";
 import { explainAggregate, explainFind } from "../db/explain.js";
 import { MAX_HIERARCHY_DEPTH, MAX_ONTOLOGY_NODES } from "../db/schema.js";
 
-const DB_TIME_LIMIT_MS = 2000;
+const DB_TIME_LIMIT_MS = getConfig().dbTimeLimitMs;
 
 export function clampHops(rawHops, fallback = MAX_HIERARCHY_DEPTH) {
   if (rawHops === undefined || rawHops === null || rawHops === "") return fallback;

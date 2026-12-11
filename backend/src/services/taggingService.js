@@ -12,6 +12,7 @@ import {
   slugifyConceptId,
 } from "./taxonomyService.js";
 
+const DB_TIME_LIMIT_MS = getConfig().dbTimeLimitMs;
 const MAX_CANDIDATES = 10;
 const MAX_SUGGESTIONS = 5;
 const MAX_MISSING_PROPOSALS = 3;
