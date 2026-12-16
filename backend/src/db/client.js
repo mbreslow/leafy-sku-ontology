@@ -8,6 +8,7 @@ import { getConfig, LOCAL_MONGO_DIR, LOCAL_MONGO_URI_FILE } from "../config.js";
 let clientInstance = null;
 let dbInstance = null;
 let memoryReplSet = null;
+let connecting = null;
 
 // ---------------------------------------------------------------------------
 // Per-request database time
@@ -112,24 +113,38 @@ async function resolveConnectionUri({ allowMemoryFallback = true } = {}) {
   return { uri: memoryReplSet.getUri(), source: "embedded-memory-replset" };
 }
 
-export async function connectDb(options = {}) {
-  if (dbInstance) return { db: dbInstance, client: clientInstance };
+async function openDb(options) {
   const cfg = getConfig();
   const { uri, source } = await resolveConnectionUri(options);
-  clientInstance = new MongoClient(uri, {
-    // Single shared pool sized for an interactive Express demo API server talking to Atlas over TLS/X.509
-    maxPoolSize: 20,
-    minPoolSize: 2,
-    maxIdleTimeMS: 120000,
-    connectTimeoutMS: 10000,
-    socketTimeoutMS: 30000,
-    serverSelectionTimeoutMS: 8000,
-    monitorCommands: true,
-      });
-  attachCommandTimingListeners(clientInstance);
-  await clientInstance.connect();
-  dbInstance = clientInstance.db(options.dbName || cfg.dbName);
-  return { db: dbInstance, client: clientInstance, source };
+  let client;
+  try {
+    client = new MongoClient(uri, {
+      // Single shared pool sized for an interactive Express demo API server talking to Atlas over TLS/X.509
+      maxPoolSize: 20,
+      minPoolSize: 2,
+      maxIdleTimeMS: 120000,
+      connectTimeoutMS: 10000,
+      socketTimeoutMS: 30000,
+      serverSelectionTimeoutMS: 8000,
+      monitorCommands: true,
+    });
+    attachCommandTimingListeners(client);
+    await client.connect();
+    dbInstance = client.db(options.dbName || cfg.dbName);
+    clientInstance = client;
+    return { db: dbInstance, client, source };
+  } catch (error) {
+    await client?.close().catch(() => {});
+    await memoryReplSet?.stop().catch(() => {});
+    memoryReplSet = null;
+    throw error;
+  }
+}
+
+export async function connectDb(options = {}) {
+  if (dbInstance) return { db: dbInstance, client: clientInstance };
+  connecting ??= openDb(options).finally(() => { connecting = null; });
+  return connecting;
 }
 
 export function getDb() {
@@ -147,6 +162,7 @@ export function getClient() {
 }
 
 export async function closeDb() {
+  await connecting?.catch(() => {});
   if (clientInstance) {
     await clientInstance.close();
     clientInstance = null;

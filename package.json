@@ -11,7 +11,7 @@
     "catalog:generate": "node backend/src/scripts/generateCatalog.js",
     "reset": "node backend/src/scripts/reset.js",
     "bench": "node backend/src/scripts/bench.js",
-    "test": "node --test backend/tests/runTests.js",
+    "test": "node --test backend/tests/databaseAvailability.test.js backend/tests/runTests.js",
     "dev:backend": "node backend/src/server.js",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:app": "npx --yes concurrently -n api,web -c green,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",

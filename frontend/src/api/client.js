@@ -1,7 +1,7 @@
 async function request(url, options = {}) {
   const res = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -14,7 +14,13 @@ async function request(url, options = {}) {
 }
 
 export const api = {
-  getCatalogMeta: () => request("/api/skus/meta"),
+  getHealth: (signal) => request("/api/health", { signal }),
+  getDatabaseStatus: (signal) => request("/api/database", { signal }),
+  startAtlasCluster: () => request("/api/database/start", {
+    method: "POST",
+    headers: { "X-Demo-Action": "start-atlas" },
+  }),
+  getCatalogMeta: (signal) => request("/api/skus/meta", { signal }),
   querySkus: (params = {}) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(params)) {
@@ -30,7 +36,7 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify({ addConceptIds, removeConceptIds, canonicalProductId }),
     }),
-  getTaxonomyTree: () => request("/api/taxonomy/tree"),
+  getTaxonomyTree: (signal) => request("/api/taxonomy/tree", { signal }),
   getConceptDetail: (id) => request(`/api/taxonomy/${encodeURIComponent(id)}`),
   expandConcept: (id, { direction = "descendants", hops = 6, includeLateral = true } = {}) =>
     request(

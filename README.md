@@ -67,6 +67,14 @@ npm run dev:app
 - When `MONGODB_URI` is unset, `npm run dev` starts a local `MongoMemoryReplSet` alongside the Express API (`:3005`) and Vite dev server (`:5175`).
 - When `MONGODB_URI` is set in env (e.g. Atlas X.509), use `npm run dev:app` (or `npm run build && npm run dev:backend` to serve on `http://127.0.0.1:3005`).
 
+## Atlas availability and optional resume
+
+The demo loads even when MongoDB is unreachable. `/api/health` checks that the server is running, while `/api/database` checks database readiness. The UI polls for recovery and reloads the catalog, ontology, and review data when MongoDB is reachable again. It does not interpret connection failures as evidence that the cluster is paused.
+
+To offer **Start Atlas cluster**, set `MONGODB_ATLAS_PUBLIC_API_KEY`, `MONGODB_ATLAS_PRIVATE_API_KEY`, and `CLUSTER_NAME` for the backend. The key needs [Project Cluster Manager access](https://www.mongodb.com/docs/atlas/pause-terminate-cluster/) for the dedicated cluster named by `CLUSTER_NAME` that backs `MONGODB_URI`. The app shows the button only when the Atlas Administration API confirms the cluster is paused. If the name is not unique across projects the key can access, set `MONGODB_ATLAS_PROJECT_ID` to select the project explicitly. The backend needs `curl` on its `PATH` and network access to `cloud.mongodb.com:443`. If Atlas enforces an API access list, allow the backend's egress IP.
+
+The start action uses the demo's existing access boundary: anyone who can access the demo can request a resume when enabled. Leave the keys unset on deployments where viewers should not have that capability.
+
 ## 6-Step Walkthrough
 
 Use the **Walkthrough** bar at the top of the UI to jump directly to each step:

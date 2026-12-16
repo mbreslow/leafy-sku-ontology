@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BookOpen, Database, GitBranch, Layers, Sparkles } from "lucide-react";
 import { api } from "./api/client.js";
+import { DatabaseStatus, useDatabaseStatus } from "./components/DatabaseStatus.jsx";
 import { QueryInspectorDrawer, QueryInspectorProvider } from "./components/QueryInspector.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
 import { DocumentModelPage } from "./pages/DocumentModelPage.jsx";
@@ -36,21 +37,40 @@ export default function App() {
   const [includeLateral, setIncludeLateral] = useState(true);
   const [selectedReviewSkuId, setSelectedReviewSkuId] = useState("sku:m05:MAC-01");
   const [activeWalkthrough, setActiveWalkthrough] = useState(null);
+  const databaseStatus = useDatabaseStatus();
+  const databaseReady = databaseStatus.database.status === "ready";
 
-  const loadBootstrap = useCallback(async () => {
-    const [m, t, h] = await Promise.all([
-      api.getCatalogMeta(),
-      api.getTaxonomyTree(),
-      fetch("/api/health").then((r) => r.json()).catch(() => null),
+  const loadBootstrap = useCallback(async (signal) => {
+    const [m, t] = await Promise.all([
+      api.getCatalogMeta(signal),
+      api.getTaxonomyTree(signal),
     ]);
+    if (signal?.aborted) return;
     setMeta(m);
     setTreeData(t);
-    setHealth(h);
   }, []);
 
   useEffect(() => {
-    loadBootstrap().catch(() => {});
-  }, [loadBootstrap]);
+    const controller = new AbortController();
+    api.getHealth(controller.signal).then(setHealth).catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!databaseReady) return;
+    const controller = new AbortController();
+    let timer;
+    function load() {
+      loadBootstrap(controller.signal).catch(() => {
+        if (!controller.signal.aborted) timer = setTimeout(load, 5000);
+      });
+    }
+    load();
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [databaseReady, loadBootstrap]);
 
   const concepts = treeData?.concepts || [];
 
@@ -169,14 +189,15 @@ export default function App() {
 
           <div className="header-meta">
             <span className="meta-chip accent">
-              {meta ? `${meta.merchants.length} Merchants · ${meta.totalSkus} SKUs` : "Loading…"}
+              {databaseReady && meta ? `${meta.merchants.length} Merchants · ${meta.totalSkus} SKUs` :
+                databaseReady ? "Loading…" : "Database not ready"}
             </span>
             <span className="meta-chip">
               {treeData ? `${concepts.length} Concepts` : "Taxonomy"}
             </span>
             <span className="meta-chip">version: {meta?.taxonomyVersion || "demo-v1"}</span>
             <span className={`meta-chip ${health?.liveLlmConfigured ? "accent" : "amber"}`}>
-              {health?.liveLlmConfigured ? "Live LLM: Ready" : "Replay Ready · Live Key Unset"}
+              {health ? (health.liveLlmConfigured ? "Live LLM: Ready" : "Replay Ready · Live Key Unset") : "LLM status unknown"}
             </span>
           </div>
         </div>
@@ -239,7 +260,9 @@ export default function App() {
           </button>
         </div>
 
-        {page === "catalog" ? (
+        {!databaseReady && <DatabaseStatus {...databaseStatus} />}
+
+        {databaseReady && page === "catalog" ? (
           <CatalogPage
             meta={meta}
             concepts={concepts}
@@ -256,7 +279,7 @@ export default function App() {
           />
         ) : null}
 
-        {page === "ontology" ? (
+        {databaseReady && page === "ontology" ? (
           <OntologyPage
             treeData={treeData}
             selectedConceptId={selectedConceptId}
@@ -277,7 +300,7 @@ export default function App() {
           />
         ) : null}
 
-        {page === "tagging" ? (
+        {databaseReady && page === "tagging" ? (
           <TagReviewPage
             concepts={concepts}
             canonicalProductIds={meta?.canonicalProductIds || []}

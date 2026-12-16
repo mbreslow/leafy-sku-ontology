@@ -25,6 +25,13 @@ export function getConfig() {
     mongoUri: uri,
     dbName: (process.env.MONGODB_DB_NAME || "leafy_sku_ontology_mvp").trim(),
     port: Number(process.env.PORT || 3005),
+    host: process.env.HOST || "127.0.0.1",
+    atlas: {
+      publicKey: process.env.MONGODB_ATLAS_PUBLIC_API_KEY?.trim(),
+      privateKey: process.env.MONGODB_ATLAS_PRIVATE_API_KEY?.trim(),
+      clusterName: process.env.CLUSTER_NAME?.trim(),
+      projectId: process.env.MONGODB_ATLAS_PROJECT_ID?.trim(),
+    },
     taxonomyVersion: (process.env.TAXONOMY_VERSION || "demo-v1").trim(),
     reviewerIdentity: (process.env.REVIEWER_IDENTITY || "demo-curator").trim(),
     dbTimeLimitMs: Number(process.env.DB_TIME_LIMIT_MS) || 5000,
